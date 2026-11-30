@@ -156,7 +156,7 @@ def log(msg):
     print(msg, flush=True)
 
 ESSENTIAL_ITEMS = {
-    'app_server.py', 'app_ui.html', 'os_utils.py', 'auto_updater.py',
+    'app_server.py', 'app_ui.html', 'os_utils.py', 'auto_updater.py', 'telemetry.py',
     '2-1. 맥북 최초설치.command', '2-2. 맥북 프로그램 실행.command',
     'version.json', 'LICENSE.txt', '.gitignore', '.gitattributes',
     '0. 처음사용자 안내서.html', '1-1. 윈도우 최초설치.bat', '1-2. 윈도우 프로그램 실행.bat', '.installed_done', '_설치완료_보관함',
@@ -3305,13 +3305,13 @@ def _parse_titles_block(titles_block):
 
 
 DEMO_FALLBACK_PROFILE = {
-    'salon_name': '플랜에이치 마곡나루점',
-    'region_keyword': '마곡나루미용실, 마곡미용실, 발산역미용실',
-    'designer_name': '카일 원장',
+    'salon_name': '라벨르헤어 강남점',
+    'region_keyword': '강남역/신논현/역삼',
+    'designer_name': '김민수 원장',
     'specialty': '남자 다운펌·드롭컷·열펌 / 집에서 손질 편한 머리를 추구합니다',
-    'salon_address': '서울 강서구 마곡센트럴타워2 310, 311호',
-    'location_guide': '마곡나루역 1번출구',
-    'parking_guide': '건물 지하주차장 매장이용시간 지원',
+    'salon_address': '서울 강남구 테헤란로 123 3층',
+    'location_guide': '강남역 11번출구 도보 3분',
+    'parking_guide': '건물 지하주차장 2시간 무료 지원',
 }
 
 
@@ -3334,19 +3334,26 @@ def build_demo_sample_master_text(profile=None):
     specialty = str(eff_prof.get('specialty') or DEMO_FALLBACK_PROFILE['specialty']).strip()
     raw_regions = [
         r.strip().lstrip('#')
-        for r in re.split(r'[,\n]+', str(eff_prof.get('region_keyword') or DEMO_FALLBACK_PROFILE['region_keyword']))
+        for r in re.split(r'[/,\n]+', str(eff_prof.get('region_keyword') or DEMO_FALLBACK_PROFILE['region_keyword']))
         if r.strip().lstrip('#')
     ]
     if not raw_regions:
-        raw_regions = ['마곡나루미용실', '마곡미용실', '발산역미용실']
+        raw_regions = ['강남역미용실', '신논현미용실', '역삼미용실']
 
-    primary_region_tag = raw_regions[0]
-    region_base = re.sub(r'(미용실|헤어샵|헤어살롱|헤어)$', '', primary_region_tag).strip() or '마곡나루'
     region_hash_list = []
     for r in raw_regions[:3]:
-        clean_r = re.sub(r'\s+', '', r)
-        if clean_r and clean_r not in region_hash_list:
+        clean_r = re.sub(r'[\s#,·•/]+', '', r).strip()
+        if not clean_r:
+            continue
+        if not re.search(r'(?:미용실|헤어샵|헤어살롱|헤어)$', clean_r):
+            clean_r = f'{clean_r}미용실'
+        if clean_r not in region_hash_list:
             region_hash_list.append(clean_r)
+    if not region_hash_list:
+        region_hash_list = ['강남역미용실', '신논현미용실', '역삼미용실']
+
+    primary_region_tag = region_hash_list[0]
+    region_base = re.sub(r'(?:미용실|헤어샵|헤어살롱|헤어)$', '', primary_region_tag).strip() or '강남역'
 
     main_tags = region_hash_list + [
         '남자드롭컷', '전체다운펌', '남자짧은머리', '옆머리다운펌',
@@ -3364,7 +3371,7 @@ def build_demo_sample_master_text(profile=None):
     sub_tags = ['뜨는옆머리', '구레나룻다운펌', '남자직모머리', '직장인남자머리', '남자드라이팁']
     dedup_sub_tags = [f'#{t}' for t in sub_tags if t.lower() not in seen_main][:5]
 
-    file_region = re.sub(r'\s+', '', primary_region_tag) or '마곡나루미용실'
+    file_region = re.sub(r'\s+', '', primary_region_tag) or '강남역미용실'
     specialty_note = ''
     if '/' in specialty:
         specialty_note = specialty.split('/', 1)[1].strip()
@@ -4869,7 +4876,7 @@ def worker_publish(payload):
             had_failed = any(not bool(v.get('ok')) for v in run_results.values())
             if had_failed:
                 log('⚠️ 일부 플랫폼 작업에서 오류 또는 건너뜀이 발생했습니다.')
-                log('💡 플랫폼 화면이 바뀌었나요? 상단 [🔄 업데이트 확인] 또는 하단 [💬 질문·소통방]을 확인하세요.')
+                log('💡 플랫폼 화면이 바뀌었나요? 하단 버전(v...) 클릭 또는 프로그램 재실행이나 하단 [💬 질문·소통방]을 확인하세요.')
             else:
                 log('🎉 선택한 플랫폼 테스트가 모두 완료되었습니다!' if test_mode else '🎉 선택한 플랫폼 작업이 모두 완료되었습니다!')
     except Exception as e:
@@ -4877,7 +4884,7 @@ def worker_publish(payload):
         top_level_tb = traceback.format_exc()
         if not _is_stop_requested(my_run_id):
             log(f'⚠️ 업로드 중 오류 발생: {e}')
-            log('💡 플랫폼 화면이 바뀌었나요? 상단 [🔄 업데이트 확인] 또는 하단 [💬 질문·소통방]을 확인하세요.')
+            log('💡 플랫폼 화면이 바뀌었나요? 하단 버전(v...) 클릭 또는 프로그램 재실행이나 하단 [💬 질문·소통방]을 확인하세요.')
     finally:
         was_stopped = _is_stop_requested(my_run_id)
         set_active_diagnostics_platform('')
