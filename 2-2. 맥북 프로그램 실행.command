@@ -26,6 +26,9 @@ if [ -z "$PYTHON_BIN" ]; then
   exit 1
 fi
 
+# 새 버전이 있을 때만 자동 업데이트 (마스터 개발 PC 및 오프라인 환경에서는 조용히 건너뜀)
+"$PYTHON_BIN" "auto_updater.py" || true
+
 # 기존에 실행 중인 8765 포트 서버가 있으면 안전 정리
 OLD_PIDS="$(lsof -ti :8765 2>/dev/null || true)"
 if [ -n "$OLD_PIDS" ]; then

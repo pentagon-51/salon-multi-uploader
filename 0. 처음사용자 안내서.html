@@ -259,33 +259,6 @@
     background: #dbeafe;
     text-decoration: underline;
   }
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .info-card {
-    border: 1px solid #cbd5e1;
-    border-radius: 11px;
-    padding: 14px 16px;
-    background: #ffffff;
-    font-size: 13px;
-    color: #334155;
-  }
-  .info-card h3 {
-    margin: 0 0 8px;
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #0f172a;
-  }
-  .info-card ul {
-    margin: 0;
-    padding-left: 18px;
-  }
-  .info-card li {
-    margin-bottom: 4px;
-  }
   .os-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -309,7 +282,7 @@
     padding-left: 18px;
   }
   @media (max-width: 720px) {
-    .info-grid, .os-grid { grid-template-columns: 1fr; }
+    .os-grid { grid-template-columns: 1fr; }
   }
   .toast {
     position: fixed;
@@ -337,9 +310,9 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <span class="hero-badge">미용실 무료 배포 · 3분 시작 안내</span>
-    <h1>미용실 멀티업로더 — 처음 시작 3단계 안내</h1>
-    <p>복잡한 설정 없이 아래 3단계만 순서대로 따라하시면 8개 SNS 동시 업로드를 바로 시작할 수 있습니다.</p>
+    <span class="hero-badge">미용실 무료 배포 · 2단계 시작 안내</span>
+    <h1>미용실 멀티업로더 — 처음 시작 2단계 안내</h1>
+    <p>압축을 풀고 설치·실행까지만 따라 하시면, 이후 설정은 프로그램 안의 안내 마법사가 자동으로 도와드립니다.</p>
   </div>
 
   <div class="content">
@@ -348,7 +321,7 @@
       <div class="step-card step1">
         <div class="step-head">
           <span class="step-num">1단계</span>
-          <h2 class="step-title">원클릭 자동 설치 (Windows / Mac)</h2>
+          <h2 class="step-title">최초 자동 설치 (Windows / Mac)</h2>
         </div>
         <div class="step-body">
           <div class="warn-box">⚠️ 먼저 다운로드한 ZIP 파일의 압축을 완전히 풀어주세요! (압축 파일 안에서 [실행]을 누르면 설치되지 않습니다. 팝업이 뜨면 반드시 [압축 풀기]를 눌러주세요.)</div>
@@ -358,7 +331,7 @@
               <h4>🪟 Windows (윈도우 PC)</h4>
               <ul>
                 <li>압축을 푼 폴더 안의 <span class="file-chip">1-1. 윈도우 최초설치.bat</span>을 <b>더블클릭</b>하세요.</li>
-                <li>설치가 끝나면 바탕화면에 <b>「미용실 멀티업로더」</b> 아이콘이 자동 생성되고 프로그램이 바로 열립니다.</li>
+                <li>설치가 끝나면 바탕화면에 <b>「미용실 멀티업로더」</b> 아이콘이 자동 생성되고 프로그램이 바로 실행됩니다.</li>
               </ul>
             </div>
             <div class="os-box">
@@ -377,53 +350,15 @@
       <div class="step-card step2">
         <div class="step-head">
           <span class="step-num">2단계</span>
-          <h2 class="step-title">1~3단계 초기 설정 따라하기</h2>
-        </div>
-        <div class="step-body">
-          프로그램이 처음 열리면 안내 화면이 자동으로 뜨며, 입력한 내용은 실시간으로 자동 저장됩니다.
-          <ul>
-            <li><b>1단계 (플랫폼 선택 · 로그인):</b> 사용할 SNS만 골라 켜고, 안 켜진 SNS 창에 처음 한 번만 로그인하면 다음부터 자동으로 유지됩니다. (유튜브 API 설정 포함)</li>
-            <li><b>2단계 (기본정보 · 프로필):</b> 매장명·지역 기반 해시태그(최대 3개)·디자이너·인포크링크·블로그 게시판을 입력하면 아래 카드가 실시간 완성됩니다. 공용 SNS 소개글은 각 앱의 바이오(소개) 칸에, 예약 링크는 <b>[웹사이트/링크]</b> 칸(또는 소개글 맨 아래)에 원클릭 복사해 붙여넣고 블로그 '오시는 길' 고정글을 세팅합니다.</li>
-            <li><b>3단계 (본문 프롬프트 · 10초 체험):</b> 입력한 지역 기반 해시태그(최대 3개)와 황금 비율 해시태그 규칙이 자동 반영된 기본 표준 또는 내 말투 스타일 프롬프트를 복사하고 미리보기를 바로 체험합니다.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 3단계 -->
-      <div class="step-card step3">
-        <div class="step-head">
-          <span class="step-num">3단계</span>
           <h2 class="step-title">매일 1클릭 실행</h2>
         </div>
         <div class="step-body">
-          설치가 끝나면 매일 클릭 한 번으로 바로 사용할 수 있습니다.
           <ul>
-            <li><b>Windows:</b> 바탕화면 <b>「미용실 멀티업로더」</b> 아이콘(또는 <span class="file-chip">1-2. 윈도우 프로그램 실행.bat</span>) 더블클릭</li>
+            <li><b>Windows:</b> 바탕화면에 생성된 <b>「미용실 멀티업로더」</b> 아이콘 더블클릭 <span style="color:#64748b; font-size:12.5px;">(※ 바탕화면 아이콘이 보이지 않을 때만 폴더 안의 <span class="file-chip">1-2. 윈도우 프로그램 실행.bat</span> 실행)</span></li>
             <li><b>Mac:</b> 폴더 안의 <span class="file-chip">2-2. 맥북 프로그램 실행.command</span> 더블클릭</li>
-            <li><b>영상 첨부 ➔ 글 붙여넣기 ➔ [✨ 미리보기 생성] ➔ [🚀 일괄 업로드]</b> 순서로 간편하게 완료됩니다.</li>
           </ul>
+          <div class="note-box">💡 실행할 때마다 최신 버전이 있으면 자동 업데이트되며, 프로그램이 열린 뒤에는 화면에 뜨는 안내 마법사만 따라 하시면 바로 시작할 수 있습니다.</div>
         </div>
-      </div>
-    </div>
-
-    <!-- 자동 업데이트 & 라이선스 요약 -->
-    <div class="info-grid">
-      <div class="info-card" style="background:#eff6ff; border-color:#bfdbfe;">
-        <h3>🔄 원클릭 자동 업데이트 사용법</h3>
-        <ul>
-          <li>프로그램을 열면 새 버전을 자동 확인하며, 상단 <b>[🔄 업데이트 확인]</b> 버튼으로 언제든 확인할 수 있습니다.</li>
-          <li>새 버전 안내가 뜨면 <b>[🚀 원클릭 업데이트]</b> 버튼만 누르세요.</li>
-          <li>로그인 정보, 매장 설정, 아직 올리지 않은 영상은 그대로 안전하게 유지되며 프로그램 기능만 최신으로 바뀝니다.</li>
-          <li>완료되면 서버가 자동으로 재시작되고 화면이 최신 버전으로 자동 새로고침됩니다.</li>
-        </ul>
-      </div>
-      <div class="info-card" style="background:#f8fafc; border-color:#cbd5e1;">
-        <h3>📜 라이선스 및 무료 이용 안내 (LICENSE.txt)</h3>
-        <ul>
-          <li><b>허용:</b> 개인 헤어디자이너 및 미용실 매장의 무료 사용, 제작자 표기·공식 링크를 유지한 동료 추천</li>
-          <li><b>금지:</b> 유료 판매·임대, 사전 동의 없는 유료 강의·컨설팅·대행 상품 끼워팔기, 제작자 표기·공식 링크 삭제 후 재배포</li>
-          <li><b>면책:</b> 있는 그대로(AS-IS) 무료 제공되며, 외부 SNS 화면 개편 시 일시적 오류가 발생할 수 있습니다. 계정 및 게시물 책임은 사용자 본인에게 있습니다.</li>
-        </ul>
       </div>
     </div>
 
@@ -489,7 +424,7 @@
 <div class="toast" id="copyToast">✅ 명령어가 클립보드에 복사되었습니다!</div>
 
 <script>
-const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.20","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
+const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.21","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
 
 let toastTimer = null;
 function showToast(msg) {
