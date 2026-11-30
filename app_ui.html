@@ -372,11 +372,17 @@
   .btn-update-now { background: var(--accent-blue); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .btn-update-now:hover { background: var(--accent-blue-hover); }
   .btn-update-now:disabled { opacity: 0.6; cursor: wait; }
+  .update-done-banner { display: none; margin: 10px 0 12px; padding: 11px 14px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .update-done-title { font-weight: 700; color: #166534; font-size: 13px; }
+  .update-done-sub { font-size: 12px; color: #15803d; }
+  .btn-update-done-ok { background: #fff; color: #166534; border: 1px solid #86efac; border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+  .btn-update-done-ok:hover { background: #dcfce7; border-color: #4ade80; }
   .official-slim-bar { margin-top: 18px; padding: 9px 12px; border-top: 1px solid var(--border-soft); background: var(--surface-info); border-radius: 8px; font-size: 12px; color: var(--ink-subtle); display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; text-align: center; line-height: 1.5; }
   .official-slim-bar-modal { margin-top: 0; border-radius: 0; border-top: 1px solid var(--border-soft); padding: 8px 14px; font-size: 11.5px; background: #f3f4f6; }
   .official-slim-bar a { color: var(--accent-blue); font-weight: 600; text-decoration: none; padding: 1px 4px; border-radius: 4px; }
   .official-slim-bar a:hover { background: var(--accent-blue-soft); text-decoration: underline; }
-  .official-ver-tag { font-weight: 700; color: var(--ink-strong); }
+  .official-ver-tag { font-weight: 700; color: var(--ink-strong); cursor: pointer; padding: 1px 5px; border-radius: 4px; transition: color 0.15s, background 0.15s; }
+  .official-ver-tag:hover { color: var(--accent-blue); background: var(--accent-blue-soft); text-decoration: underline; }
   .app-toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px); background: #111827; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 12.5px; font-weight: 600; box-shadow: 0 8px 22px rgba(17, 24, 39, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 12000; max-width: 90vw; text-align: center; }
   .app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   /* 완료 파일 용량 관리 바 & 히스토리 선택 삭제 */
@@ -409,7 +415,6 @@
       <h1 class="title"><img src="/assets/favicon.png" alt="미용실 멀티업로더" class="brand-icon-img" onerror="this.onerror=null;this.src='/assets/salon_uploader.ico';"><span id="brandTitleText">미용실 멀티업로더</span><button type="button" class="brand-sub-pill" id="brandSubPill" onclick="openSetupGuide(1)" title="클릭하여 매장 기본정보·프로필(2단계) 바로 수정">초기 설정 필요</button></h1>
       <div class="header-actions">
         <button class="btn-tool btn-tool-primary" onclick="openSetupGuide()">⚙️ 매장 설정 &amp; 온보딩</button>
-        <button class="btn-tool" id="btnCheckUpdate" onclick="checkForUpdates(true)">🔄 업데이트 확인</button>
         <button class="btn-tool" id="btnCleanAll" onclick="runCleanAll()" title="로그인 세션·기록에 연결된 파일을 보호하고 임시 파일·블랙박스·미참조 완료 영상/GIF·크롬 캐시 찌꺼기를 한 번에 정리합니다">🧹 파일 정리</button>
         <button class="btn-tool" onclick="toggleHistoryPanel()">📜 지난 기록</button>
       </div>
@@ -422,6 +427,15 @@
         <span class="update-banner-sub" id="updateBannerSub">로그인 정보와 매장 설정은 그대로 유지되며 프로그램 기능만 안전하게 업데이트됩니다.</span>
       </div>
       <button type="button" class="btn-update-now" id="btnApplyUpdate" onclick="runOneClickUpdate()">🚀 원클릭 업데이트</button>
+    </div>
+
+    <!-- 업데이트 완료 1회성 알림 배너 (신규 설치자 미노출) -->
+    <div class="update-done-banner" id="updateDoneBanner">
+      <div class="update-banner-text">
+        <span class="update-done-title" id="updateDoneTitle">🎉 최신 버전으로 업데이트되었습니다!</span>
+        <span class="update-done-sub" id="updateDoneSub">변경 내용: 안정성 개선 및 최신 기능 반영</span>
+      </div>
+      <button type="button" class="btn-update-done-ok" onclick="dismissUpdateDoneBanner()">확인</button>
     </div>
 
     <!-- 기본정보 미설정 시 안전 안내 배너 -->
@@ -799,7 +813,7 @@
             <button type="button" class="btn-submit" style="flex:1; font-size:13px;" onclick="loginMissingPlatforms()">🔐 안 켜진 SNS 한 번에 로그인창 띄우기</button>
           </div>
           <div class="wiz-info-callout" style="margin-top:10px; margin-bottom:0; background:#fff;">
-            • 열린 브라우저 창에서 로그인(로그인 상태 유지 체크)을 마친 뒤 창 우측 상단 <b>X</b>로 닫으면 자동으로 저장됩니다.<br>
+            • 열린 브라우저 창에서 로그인(로그인 상태 유지 체크)을 마친 뒤 <span style="color:#dc2626; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창 우측 상단 <b>X</b>로 꺼주세요. 자동으로 영구 저장됩니다.<br>
             • 네이버 블로그·네이버 클립, 페이스북(개인)·페이스북(매장)은 각각 같은 계정 쿠키를 공유해 한 번에 연결됩니다.
           </div>
         </div>
@@ -843,13 +857,13 @@
           <div class="profile-grid">
             <div>
               <span class="field-label">매장명 <b style="color:#dc2626;">*필수</b></span>
-              <input type="text" id="wizSalonName" placeholder="예: 플랜에이치 마곡나루점" oninput="onWizardFieldInput()">
+              <input type="text" id="wizSalonName" placeholder="예: 플랜에이치 마곡나루역점" oninput="onWizardFieldInput()">
               <span class="profile-hint">네이버 스마트플레이스(지도) 검색명과 동일하게 입력해주세요</span>
             </div>
             <div>
-              <span class="field-label">지역 기반 해시태그 (최대 3개 · 쉼표로 구분)</span>
-              <input type="text" id="wizRegionKeyword" placeholder="예: 마곡나루미용실, 마곡미용실, 발산역미용실" oninput="updateRegionHint('wizRegionKeyword', 'wizRegionHint'); onWizardFieldInput()" onblur="normalizeRegionInput('wizRegionKeyword', 'wizRegionHint', true)" onchange="normalizeRegionInput('wizRegionKeyword', 'wizRegionHint', true)">
-              <span class="profile-hint" id="wizRegionHint">1~2번째는 핵심 해시태그, 3번째는 확장 지역·대댓글 태그에 자동 연동됩니다 (기존 단일 지역명도 자동 호환)</span>
+              <span class="field-label">지역 기반 해시태그 (최대 3개 · / 구분 · 지역명만 입력)</span>
+              <input type="text" id="wizRegionKeyword" placeholder="예: 마곡나루/마곡/발산역" oninput="updateRegionHint('wizRegionKeyword', 'wizRegionHint'); onWizardFieldInput()" onblur="normalizeRegionInput('wizRegionKeyword', 'wizRegionHint', true)" onchange="normalizeRegionInput('wizRegionKeyword', 'wizRegionHint', true)">
+              <span class="profile-hint" id="wizRegionHint">1~2번째는 핵심 해시태그, 3번째는 확장 지역·대댓글 태그에 자동 연동됩니다 (예: 마곡나루/마곡/발산역)</span>
             </div>
             <div>
               <span class="field-label">디자이너 이름·직책</span>
@@ -889,7 +903,10 @@
           <div style="margin-bottom:10px;">
             <span class="field-label">대표 통합 링크 (인포크링크 URL)</span>
             <div class="wiz-inline-btn-row">
-              <input type="text" id="wizBookingUrl" placeholder="예: https://link.inpock.co.kr/myid (아직 없다면 우측 가이드 버튼 클릭)" oninput="onWizardFieldInput()">
+              <div class="prefix-input-wrap" style="flex:1;">
+                <span class="prefix-addon">https://link.inpock.co.kr/</span>
+                <input type="text" id="wizBookingUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', false)" onblur="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)" onchange="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)">
+              </div>
               <button type="button" class="btn-tool" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:800; white-space:nowrap;" onclick="openInpockGuideModal()">🔗 인포크링크 만들기 가이드</button>
             </div>
             <span class="profile-hint">네이버 예약·카톡 상담·가격표를 한 번에 묶어두는 통합 링크입니다. 아직 없다면 우측 가이드 버튼으로 3분 만에 만들 수 있어요.</span>
@@ -1111,7 +1128,10 @@
 
         <div style="margin-top:10px; padding:12px; background:#fff; border:1px solid #bfdbfe; border-radius:8px;">
           <span class="field-label" style="color:#2563eb; font-weight:700;">✅ 완성된 내 인포크링크 붙여넣기 (2단계 대표 통합 링크와 실시간 동기화)</span>
-          <input type="text" id="wizStep2InpockUrl" placeholder="예: https://link.inpock.co.kr/myid" oninput="syncInpockUrlFromStep2(this.value)">
+          <div class="prefix-input-wrap">
+            <span class="prefix-addon">https://link.inpock.co.kr/</span>
+            <input type="text" id="wizStep2InpockUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="syncInpockUrlFromStep2(this.value, false)" onblur="syncInpockUrlFromStep2(this.value, true)" onchange="syncInpockUrlFromStep2(this.value, true)">
+          </div>
         </div>
       </div>
     </div>
@@ -1318,7 +1338,7 @@ function renderPublishResults(results, isBusy) {
 
   const errorChatUrl = escapeHtml((latestReleaseInfo && latestReleaseInfo.chat_url && String(latestReleaseInfo.chat_url).trim() !== '#') ? String(latestReleaseInfo.chat_url).trim() : 'https://open.kakao.com/o/gixPiVXi');
   const errorHelpHtml = failedKeys.length > 0
-    ? `<div style="margin-top:8px; font-size:11.5px; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:6px 9px;">💡 플랫폼 화면이 바뀌었나요? 상단 <b>[🔄 업데이트 확인]</b> 또는 <a href="${errorChatUrl}" target="_blank" rel="noopener noreferrer" style="color:#92400e; font-weight:700; text-decoration:underline;">[💬 질문·소통방]</a>을 확인하세요.</div>`
+    ? `<div style="margin-top:8px; font-size:11.5px; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:6px 9px;">💡 플랫폼 화면이 바뀌었나요? 하단 <b>버전(v...) 클릭</b> 또는 프로그램 재실행이나 <a href="${errorChatUrl}" target="_blank" rel="noopener noreferrer" style="color:#92400e; font-weight:700; text-decoration:underline;">[💬 질문·소통방]</a>을 확인하세요.</div>`
     : '';
 
   box.innerHTML = `
@@ -1437,21 +1457,64 @@ function smartExtractIdInput(inputId, type, triggerWizardSync = false, forceNorm
   if (triggerWizardSync) onWizardFieldInput();
 }
 
+const INPOCK_URL_PREFIX = 'https://link.inpock.co.kr/';
+
+function extractInpockDisplayValue(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?link\.inpock\.co\.kr\/(.+)$/i);
+  if (m) return m[1].trim().replace(/^\/+/, '').replace(/^@+/, '');
+  if (/^https?:\/\//i.test(s)) return s;
+  return s.replace(/^\/+/, '').replace(/^@+/, '').trim();
+}
+
+function resolveFullBookingUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?link\.inpock\.co\.kr\/(.+)$/i);
+  if (m) {
+    const h = m[1].trim().replace(/^\/+/, '').replace(/^@+/, '');
+    return h ? (INPOCK_URL_PREFIX + h) : '';
+  }
+  if (/^https?:\/\//i.test(s)) return s;
+  const h = s.replace(/^\/+/, '').replace(/^@+/, '').trim();
+  return h ? (INPOCK_URL_PREFIX + h) : '';
+}
+
+function smartExtractBookingUrlInput(inputId, syncOtherId = '', forceNormalize = false) {
+  const el = document.getElementById(inputId);
+  if (el) {
+    const raw = el.value || '';
+    const hasInpockPrefix = /(?:https?:\/\/)?(?:www\.)?link\.inpock\.co\.kr\//i.test(raw);
+    if (hasInpockPrefix || forceNormalize) {
+      const disp = extractInpockDisplayValue(raw);
+      if (disp !== raw) el.value = disp;
+    }
+    if (syncOtherId) {
+      const other = document.getElementById(syncOtherId);
+      if (other && document.activeElement !== other) {
+        other.value = el.value || '';
+      }
+    }
+  }
+  onWizardFieldInput();
+}
+
 function parseRegionTagsList(raw, maxCount = 3) {
   const s = String(raw || '').trim();
   if (!s) return [];
   let parts = [];
-  if (/[,\n]/.test(s)) {
-    parts = s.split(/[,\n]+/);
+  if (/[\/,\n]/.test(s)) {
+    parts = s.split(/[\/,\n]+/);
   } else if ((s.match(/#/g) || []).length >= 2) {
-    parts = Array.from(s.matchAll(/#([^\s#,]+)/g)).map(m => m[1]);
+    parts = Array.from(s.matchAll(/#([^\s#,\/]+)/g)).map(m => m[1]);
   } else {
     parts = [s];
   }
   const tags = [];
   const seen = new Set();
   for (const part of parts) {
-    const tok = String(part || '').replace(/[\s#,·•/]+/g, '').trim();
+    const tok = String(part || '').replace(/[\s#,·•\/]+/g, '').trim();
     if (!tok) continue;
     const hasSuffix = /(?:미용실|헤어샵|헤어살롱|헤어)$/.test(tok);
     if (hasSuffix) {
@@ -1487,10 +1550,28 @@ function getPrimaryRegionName(raw) {
 function normalizeRegionKeyword(raw) {
   const s = String(raw || '').trim();
   if (!s) return '';
-  if (/[,\n]/.test(s) || (s.match(/#/g) || []).length >= 2 || /(?:미용실|헤어샵|헤어살롱)$/.test(s)) {
-    return parseRegionTagsList(s, 3).join(', ');
+  let parts = [];
+  if (/[\/,\n]/.test(s)) {
+    parts = s.split(/[\/,\n]+/);
+  } else if ((s.match(/#/g) || []).length >= 2) {
+    parts = Array.from(s.matchAll(/#([^\s#,\/]+)/g)).map(m => m[1]);
+  } else {
+    parts = [s];
   }
-  return s.replace(/^[#\s]+/, '').trim();
+  const cleaned = [];
+  const seen = new Set();
+  for (const part of parts) {
+    let tok = String(part || '').replace(/[\s#,·•\/]+/g, '').trim();
+    tok = tok.replace(/미용실$/, '').trim();
+    if (!tok) continue;
+    const tl = tok.toLowerCase();
+    if (!seen.has(tl)) {
+      seen.add(tl);
+      cleaned.push(tok);
+    }
+    if (cleaned.length >= 3) break;
+  }
+  return cleaned.join('/');
 }
 
 function updateRegionHint(inputId, hintId) {
@@ -1500,11 +1581,11 @@ function updateRegionHint(inputId, hintId) {
   const tags = parseRegionTagsList(el.value || '', 3);
   const primary = getPrimaryRegionName(el.value || '');
   if (tags.length) {
-    hint.innerText = `✅ 적용 태그(${tags.length}/3): ${tags.map(t => '#' + t).join(' ')} · 대표 지역명: ${primary}`;
+    hint.innerText = `✅ 자동 생성 해시태그(${tags.length}/3): ${tags.map(t => '#' + t).join(' ')} · 대표 지역명: ${primary}`;
     hint.style.color = '#2563eb';
     hint.style.fontWeight = '600';
   } else {
-    hint.innerText = '1~2번째는 핵심 해시태그, 3번째는 확장 지역·대댓글 태그에 자동 연동됩니다 (예: 마곡나루미용실, 마곡미용실, 발산역미용실)';
+    hint.innerText = '1~2번째는 핵심 해시태그, 3번째는 확장 지역·대댓글 태그에 자동 연동됩니다 (예: 마곡나루/마곡/발산역)';
     hint.style.color = '#6b7280';
     hint.style.fontWeight = '400';
   }
@@ -1513,8 +1594,7 @@ function updateRegionHint(inputId, hintId) {
 function normalizeRegionInput(inputId, hintId, triggerWizardSync = false) {
   const el = document.getElementById(inputId);
   if (el) {
-    const tags = parseRegionTagsList(el.value || '', 3);
-    const norm = tags.join(', ');
+    const norm = normalizeRegionKeyword(el.value || '');
     if (norm && el.value !== norm) el.value = norm;
   }
   updateRegionHint(inputId, hintId);
@@ -1751,7 +1831,7 @@ function applyProfileToUI(data) {
     ['wizRegionKeyword', normalizeRegionKeyword(prof.region_keyword)],
     ['wizDesignerName', prof.designer_name],
     ['wizSpecialty', prof.specialty],
-    ['wizBookingUrl', prof.booking_url],
+    ['wizBookingUrl', extractInpockDisplayValue(prof.booking_url)],
     ['wizPinBoard', prof.pinterest_board],
     ['wizNaverId', prof.naver_blog_id],
     ['wizPinId', prof.pinterest_id],
@@ -1765,7 +1845,7 @@ function applyProfileToUI(data) {
   });
   updateRegionHint('wizRegionKeyword', 'wizRegionHint');
   const s2Inpock = document.getElementById('wizStep2InpockUrl');
-  if (s2Inpock) s2Inpock.value = prof.booking_url || '';
+  if (s2Inpock) s2Inpock.value = extractInpockDisplayValue(prof.booking_url);
 
   // 카드 장소/링크/보드 실시간 동기화 (매장명을 스마트플레이스 검색어로 통합 사용)
   const placeVal = (prof.salon_name || prof.place_search_keyword || '').trim();
@@ -1808,7 +1888,7 @@ function collectProfilePayload() {
     region_keyword: normalizeRegionKeyword(getVal('wizRegionKeyword')),
     designer_name: getVal('wizDesignerName'),
     specialty: getVal('wizSpecialty'),
-    booking_url: getVal('wizBookingUrl'),
+    booking_url: resolveFullBookingUrl(getVal('wizBookingUrl')),
     place_search_keyword: salonName,
     pinterest_board: getVal('wizPinBoard'),
     naver_blog_id: extractNaverBlogId(getVal('wizNaverId')),
@@ -1926,7 +2006,7 @@ function openInpockGuideModal() {
   if (!modal) return;
   const curUrl = document.getElementById('wizBookingUrl')?.value || currentProfile.booking_url || '';
   const s2 = document.getElementById('wizStep2InpockUrl');
-  if (s2) s2.value = curUrl.trim();
+  if (s2) s2.value = extractInpockDisplayValue(curUrl);
   updateWizardLivePreviews();
   modal.style.display = 'flex';
 }
@@ -1939,10 +2019,16 @@ function closeInpockGuideModal() {
   }
 }
 
-function syncInpockUrlFromStep2(val) {
-  const v = (val || '').trim();
+function syncInpockUrlFromStep2(val, forceNormalize = false) {
+  const raw = String(val || '');
+  const hasInpockPrefix = /(?:https?:\/\/)?(?:www\.)?link\.inpock\.co\.kr\//i.test(raw);
+  const disp = (hasInpockPrefix || forceNormalize) ? extractInpockDisplayValue(raw) : raw.trim();
+  const s2 = document.getElementById('wizStep2InpockUrl');
+  if (s2 && (hasInpockPrefix || forceNormalize) && s2.value !== disp) {
+    s2.value = disp;
+  }
   const w1 = document.getElementById('wizBookingUrl');
-  if (w1) w1.value = v;
+  if (w1) w1.value = disp;
   updateWizardLivePreviews();
   if (document.getElementById('setupGuideModal')?.style.display === 'flex') {
     debouncedSaveWizardDraft();
@@ -1972,7 +2058,7 @@ function getLiveWizardValues() {
     region: normalizeRegionKeyword(readField('wizRegionKeyword', 'region_keyword')),
     designer: readField('wizDesignerName', 'designer_name'),
     specialty: readField('wizSpecialty', 'specialty'),
-    booking: readField('wizBookingUrl', 'booking_url'),
+    booking: resolveFullBookingUrl(readField('wizBookingUrl', 'booking_url')),
     naverId: extractNaverBlogId(readField('wizNaverId', 'naver_blog_id')),
     pinId: extractPinterestId(readField('wizPinId', 'pinterest_id')),
     igId: extractInstagramId(currentProfile.instagram_id || ''),
@@ -2940,7 +3026,7 @@ function loginSinglePlatform(key) {
     else {
       const naverTip = (key === 'naver' || key === 'clip') ? " (네이버 로그인 시 반드시 '로그인 상태 유지' 체크!)" : '';
       const fbTip = (key === 'fb' || key === 'fb_page') ? ' (페이스북 메인 피드 화면을 확인한 뒤 창을 닫아 주세요!)' : '';
-      showAppToast(`🔐 [${label}] 단독 로그인 창을 열었습니다. 로그인 후 창을 닫으면 신호등이 즉시 갱신됩니다.${naverTip}${fbTip}`);
+      showAppToast(`🔐 [${escapeHtml(label)}] 단독 로그인 창을 열었습니다. 로그인 후 <span style="color:#fca5a5; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창(X)을 꺼주세요.${naverTip}${fbTip}`, true);
     }
   });
 }
@@ -2977,7 +3063,7 @@ function loginMissingPlatforms() {
     else {
       const naverTip = (flags.use_naver || flags.use_clip) ? " · 네이버 로그인 시 반드시 '로그인 상태 유지' 체크!" : '';
       const fbTip = (flags.use_fb || flags.use_fb_page) ? ' · 페이스북은 메인 피드 화면을 확인한 뒤 창을 닫아 주세요!' : '';
-      showAppToast(`🔐 전용 크롬 1창에 선택한 미로그인 SNS 탭만 순서대로 띄웁니다. 로그인 후 창 X로 닫아주세요!${naverTip}${fbTip}`);
+      showAppToast(`🔐 전용 크롬 1창에 선택한 미로그인 SNS 탭만 순서대로 띄웁니다. 로그인 후 <span style="color:#fca5a5; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창(X)을 꺼주세요!${naverTip}${fbTip}`, true);
     }
   });
 }
@@ -4364,13 +4450,14 @@ let latestReleaseInfo = { version: '1.0.0', author: '@hair_auto_lab', youtube_ur
 let latestUpdateCheck = null;
 let appToastTimer = null;
 
-function showAppToast(msg) {
+function showAppToast(msg, isHtml = false) {
   const el = document.getElementById('appToast');
   if (!el) return;
-  el.textContent = msg;
+  if (isHtml) el.innerHTML = msg;
+  else el.textContent = msg;
   el.classList.add('show');
   if (appToastTimer) clearTimeout(appToastTimer);
-  appToastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  appToastTimer = setTimeout(() => el.classList.remove('show'), isHtml ? 3800 : 2200);
 }
 
 function handleOfficialLinkClick(ev, url, label) {
@@ -4383,6 +4470,67 @@ function handleOfficialLinkClick(ev, url, label) {
   return true;
 }
 
+const LAST_SEEN_VERSION_KEY = 'salon_uploader_last_seen_version';
+
+function isNewerSemver(a, b) {
+  const parse = (v) => String(v || '0.0.0').trim().replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+  const pa = parse(a);
+  const pb = parse(b);
+  const len = Math.max(pa.length, pb.length, 3);
+  for (let i = 0; i < len; i++) {
+    const va = pa[i] || 0;
+    const vb = pb[i] || 0;
+    if (va > vb) return true;
+    if (va < vb) return false;
+  }
+  return false;
+}
+
+function checkAndShowUpdatedNotice(info) {
+  const curVer = String((info && info.version) || '').trim().replace(/^v/i, '');
+  if (!curVer) return;
+  let lastSeen = '';
+  try {
+    lastSeen = String(localStorage.getItem(LAST_SEEN_VERSION_KEY) || '').trim().replace(/^v/i, '');
+  } catch (e) {
+    return;
+  }
+  if (!lastSeen) {
+    // 최초 설치 사용자: 온보딩 마법사와 겹치지 않도록 현재 버전만 조용히 기록
+    try { localStorage.setItem(LAST_SEEN_VERSION_KEY, curVer); } catch (e) {}
+    return;
+  }
+  if (isNewerSemver(curVer, lastSeen)) {
+    const banner = document.getElementById('updateDoneBanner');
+    const titleEl = document.getElementById('updateDoneTitle');
+    const subEl = document.getElementById('updateDoneSub');
+    const changelog = String((info && info.changelog) || '').trim();
+    if (titleEl) titleEl.innerText = `🎉 v${curVer}로 업데이트되었습니다!`;
+    if (subEl) subEl.innerText = `변경 내용: ${changelog || '안정성 개선 및 최신 기능 반영'}`;
+    if (banner) banner.style.display = 'flex';
+  }
+}
+
+function dismissUpdateDoneBanner() {
+  const banner = document.getElementById('updateDoneBanner');
+  if (banner) banner.style.display = 'none';
+  const curVer = String((latestReleaseInfo && latestReleaseInfo.version) || '').trim().replace(/^v/i, '');
+  if (curVer) {
+    try { localStorage.setItem(LAST_SEEN_VERSION_KEY, curVer); } catch (e) {}
+  }
+}
+
+function buildMainZipUrlFromRepo(repoUrl) {
+  const fallback = 'https://github.com/pentagon-51/salon-multi-uploader/archive/refs/heads/main.zip';
+  const raw = String(repoUrl || '').trim();
+  if (!raw || raw === '#') return fallback;
+  const cleaned = raw.replace(/\.git$/i, '').replace(/\/+$/, '');
+  if (/^https?:\/\/github\.com\/[^\/]+\/[^\/]+$/i.test(cleaned)) {
+    return `${cleaned}/archive/refs/heads/main.zip`;
+  }
+  return fallback;
+}
+
 function renderOfficialSlimBar(targetId, info) {
   const el = document.getElementById(targetId);
   if (!el) return;
@@ -4390,6 +4538,7 @@ function renderOfficialSlimBar(targetId, info) {
   const rawChatUrl = info && info.chat_url ? String(info.chat_url).trim() : '';
   const chatUrl = (rawChatUrl && rawChatUrl !== '#') ? rawChatUrl : 'https://open.kakao.com/o/gixPiVXi';
   const igUrl = (info && info.instagram_url ? String(info.instagram_url).trim() : '') || 'https://www.instagram.com/hair_auto_lab/';
+  const mainZipUrl = buildMainZipUrlFromRepo(info && info.repo_url);
 
   const makeLink = (url, label) => {
     const safeUrl = escapeHtml(url);
@@ -4402,7 +4551,8 @@ function renderOfficialSlimBar(targetId, info) {
   const igTargetAttr = (igUrl && igUrl !== '#') ? ' target="_blank" rel="noopener noreferrer"' : '';
   const igIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
   const authorLink = `<a href="${safeIgUrl}"${igTargetAttr} onclick="return handleOfficialLinkClick(event, '${safeIgUrl}', 'hair_auto_lab')">${igIconSvg}hair_auto_lab</a>`;
-  el.innerHTML = `<span class="official-ver-tag">v${escapeHtml(ver)}</span> | 제작: ${authorLink} · ${makeLink(chatUrl, '💬 질문·소통방')}`;
+  const redownloadLink = `<a href="${escapeHtml(mainZipUrl)}" target="_blank" rel="noopener noreferrer" title="최신 통합 배포판 ZIP 바로 내려받기">[⬇️ 최신판 다시받기]</a>`;
+  el.innerHTML = `<span class="official-ver-tag" role="button" tabindex="0" onclick="checkForUpdates(true)" title="클릭하여 최신 버전 수동 확인">v${escapeHtml(ver)}</span> | 제작: ${authorLink} · ${makeLink(chatUrl, '💬 질문·소통방')} · ${redownloadLink}`;
 }
 
 function loadReleaseInfo() {
@@ -4412,6 +4562,7 @@ function loadReleaseInfo() {
     }
     renderOfficialSlimBar('dashboardOfficialBar', latestReleaseInfo);
     renderOfficialSlimBar('wizardOfficialBar', latestReleaseInfo);
+    checkAndShowUpdatedNotice(latestReleaseInfo);
   }).catch(() => {
     renderOfficialSlimBar('dashboardOfficialBar', latestReleaseInfo);
     renderOfficialSlimBar('wizardOfficialBar', latestReleaseInfo);
@@ -4419,10 +4570,8 @@ function loadReleaseInfo() {
 }
 
 function checkForUpdates(isManual = false) {
-  const btn = document.getElementById('btnCheckUpdate');
-  if (isManual && btn) {
-    btn.disabled = true;
-    btn.innerText = '🔄 확인 중...';
+  if (isManual) {
+    showAppToast('🔄 최신 버전을 확인하는 중입니다...');
   }
   return fetch('/api/check_update').then(r => r.json()).then(d => {
     latestUpdateCheck = d || null;
@@ -4456,16 +4605,14 @@ function checkForUpdates(isManual = false) {
           showAppToast(`✅ 현재 최신 버전(v${d.local_version || latestReleaseInfo.version || '1.0.0'})을 사용 중입니다.`);
         } else {
           showAppToast('ℹ️ 업데이트 서버에 연결할 수 없습니다 (오프라인 또는 초기 배포 전).');
+          if (d && d.error) {
+            appendUiLog(`⚠️ [업데이트 확인 실패] ${d.error}`);
+          }
         }
       }
     }
   }).catch(() => {
     if (isManual) showAppToast('ℹ️ 업데이트 확인 중 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-  }).finally(() => {
-    if (isManual && btn) {
-      btn.disabled = false;
-      btn.innerText = '🔄 업데이트 확인';
-    }
   });
 }
 

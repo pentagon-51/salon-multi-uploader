@@ -1885,15 +1885,15 @@ def is_valid_cookie_file(path, auto_clean=True):
 
 
 def parse_region_tags(raw, max_count=3):
-    """지역 기반 해시태그 입력값(예: '마곡나루미용실, 마곡미용실, 발산역미용실' 또는 구버전 '강남역')을
-    최대 max_count(기본 3)개의 '#' 없는 순수 지역 해시태그 리스트로 파싱 (기존 설정 100% 호환)"""
+    """지역 기반 해시태그 입력값(예: '마곡나루/마곡/발산역' 또는 구버전 '마곡나루미용실, 마곡미용실, 발산역미용실')을
+    최대 max_count(기본 3)개의 '#' 없는 순수 지역 해시태그 리스트(['마곡나루미용실', ...])로 파싱."""
     s = str(raw or "").strip()
     if not s:
         return []
-    if "," in s or "\n" in s:
-        raw_parts = re.split(r"[,\n]+", s)
+    if "/" in s or "," in s or "\n" in s:
+        raw_parts = re.split(r"[/,\n]+", s)
     elif s.count("#") >= 2:
-        raw_parts = re.findall(r"#([^\s#,]+)", s)
+        raw_parts = re.findall(r"#([^\s#,/]+)", s)
     else:
         raw_parts = [s]
 
@@ -1927,16 +1927,58 @@ def parse_region_tags(raw, max_count=3):
 
 
 def normalize_region_keyword(raw):
-    """지역 기반 해시태그(최대 3개) 입력값 정규화 (user_profile.json region_keyword 키 호환 유지).
-    - 다중/미용실 접미사 입력(예: '#마곡나루미용실, 마곡미용실, 발산역미용실') -> '마곡나루미용실, 마곡미용실, 발산역미용실'
-    - 구버전 단일 지역명(예: '강남', '#강남역')도 안전하게 보존/정규화"""
+    """지역 기반 해시태그 입력칸 정규화: '/' 구분자(기존 ',' 하위 호환)로 분리하고
+    공백·'#'·'미용실' 접미사를 제거해 '마곡나루/마곡/발산역' 형태로 깔끔하게 정리."""
     s = str(raw or "").strip()
     if not s:
         return ""
-    if "," in s or "\n" in s or s.count("#") >= 2 or re.search(r"(?:미용실|헤어샵|헤어살롱)$", s):
-        return ", ".join(parse_region_tags(s, max_count=3))
-    s = re.sub(r"^[#\s]+", "", s).strip()
-    return s
+    if "/" in s or "," in s or "\n" in s:
+        raw_parts = re.split(r"[/,\n]+", s)
+    elif s.count("#") >= 2:
+        raw_parts = re.findall(r"#([^\s#,/]+)", s)
+    else:
+        raw_parts = [s]
+
+    cleaned_parts = []
+    seen = set()
+    for part in raw_parts:
+        tok = re.sub(r"[\s#,·•/]+", "", str(part or "")).strip()
+        tok = re.sub(r"미용실$", "", tok).strip()
+        if not tok:
+            continue
+        tl = tok.lower()
+        if tl not in seen:
+            seen.add(tl)
+            cleaned_parts.append(tok)
+        if len(cleaned_parts) >= 3:
+            break
+    return "/".join(cleaned_parts)
+
+
+INPOCK_URL_PREFIX = "https://link.inpock.co.kr/"
+
+
+def normalize_booking_url(raw):
+    """대표 통합 링크(인포크링크) 정규화:
+    - 핸들(예: 'myid')만 입력되면 'https://link.inpock.co.kr/myid'로 결합
+    - 전체 인포크링크 주소(https://link.inpock.co.kr/myid 등)는 깔끔하게 정규화
+    - https:// 또는 http://로 시작하는 타사 예약 링크는 원문 그대로 보존"""
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    low = s.lower()
+    if low.startswith("http://") or low.startswith("https://"):
+        m = re.match(r"^https?://(?:www\.)?link\.inpock\.co\.kr/(.+)$", s, re.IGNORECASE)
+        if m:
+            handle = m.group(1).strip().lstrip("/").lstrip("@")
+            return f"{INPOCK_URL_PREFIX}{handle}" if handle else ""
+        return s
+    m_bare = re.match(r"^(?:www\.)?link\.inpock\.co\.kr/(.+)$", s, re.IGNORECASE)
+    if m_bare:
+        handle = m_bare.group(1).strip().lstrip("/").lstrip("@")
+        return f"{INPOCK_URL_PREFIX}{handle}" if handle else ""
+    handle = s.lstrip("/").lstrip("@").strip()
+    return f"{INPOCK_URL_PREFIX}{handle}" if handle else ""
 
 
 def extract_naver_blog_id(raw):
@@ -2206,6 +2248,8 @@ def save_profile(data, is_draft=False):
             cleaned = "" if val is None else str(val).strip()
             if k == "region_keyword":
                 cleaned = normalize_region_keyword(cleaned)
+            elif k == "booking_url":
+                cleaned = normalize_booking_url(cleaned)
             elif k == "naver_blog_id":
                 cleaned = extract_naver_blog_id(cleaned)
             elif k == "pinterest_id":

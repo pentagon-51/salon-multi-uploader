@@ -3,195 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>미용실 멀티업로더 — 8개 SNS 원클릭 동시 업로드 무료 프로그램</title>
-  <meta name="description" content="유튜브 쇼츠·네이버 블로그·네이버 클립·인스타그램·틱톡·페이스북·핀터레스트까지 한 번에! 미용실 원장님을 위한 100% 무료 자동 업로드 프로그램 (Mac / Windows)" />
+  <title>미용실 멀티업로더 — 영상 하나로 8개 SNS 동시 업로드</title>
+  <meta name="description" content="영상 하나로 8개 SNS 동시 업로드. 100% 무료 · 개인정보 미수집 (Windows · Mac 공용)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="미용실 멀티업로더 (@hair_auto_lab)" />
-  <meta property="og:title" content="미용실 멀티업로더 — 8개 SNS 원클릭 동시 업로드 무료 프로그램" />
-  <meta property="og:description" content="시술 영상 하나로 유튜브 쇼츠·네이버 블로그·클립·인스타·틱톡·페이스북·핀터레스트까지 원클릭 동시 발행. Mac / Windows 100% 무료 다운로드." />
+  <meta property="og:title" content="미용실 멀티업로더 — 영상 하나로 8개 SNS 동시 업로드" />
+  <meta property="og:description" content="100% 무료 · 개인정보 미수집. 유튜브 쇼츠·네이버 블로그·클립·인스타·틱톡·페이스북·핀터레스트 원클릭 동시 업로드 (Windows · Mac 공용)" />
   <meta property="og:url" content="https://pentagon-51.github.io/salon-multi-uploader/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="미용실 멀티업로더 — 8개 SNS 원클릭 동시 업로드" />
-  <meta name="twitter:description" content="미용실 원장님을 위한 100% 무료 SNS 멀티업로더 (Mac / Windows)" />
+  <meta name="twitter:title" content="미용실 멀티업로더 — 영상 하나로 8개 SNS 동시 업로드" />
+  <meta name="twitter:description" content="100% 무료 · 개인정보 미수집 (Windows · Mac 공용)" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #475569;
+      --subtle: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --dark: #0f172a;
-      --soft-blue: #eff6ff;
-      --soft-green: #f0fdf4;
-      --green-text: #166534;
-      --radius: 16px;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 42px 26px 36px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-    }
-    .badge-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--soft-blue);
-      color: var(--primary);
-    }
-    .badge.version {
-      background: #f1f5f9;
-      color: #334155;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 5vw, 38px);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 0 auto 28px;
-      max-width: 580px;
-      font-size: 15.5px;
-      color: var(--muted);
-    }
-    .dl-single-wrap {
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
-      margin: 0 auto 14px;
-    }
-    .dl-btn-unified {
-      display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      padding: 20px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 70%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
       width: 100%;
-      max-width: 400px;
-      padding: 18px 26px;
-      border-radius: 16px;
-      text-decoration: none;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.28);
-      transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
-    }
-    .dl-btn-unified:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.36);
-      filter: brightness(1.03);
-    }
-    .dl-btn-unified:active {
-      transform: translateY(0);
-    }
-    .dl-btn-main {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .dl-btn-unified small {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-    }
-    .release-meta {
-      font-size: 12.5px;
-      color: #64748b;
-      margin-top: 8px;
-    }
-    .release-meta a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .release-meta a:hover { text-decoration: underline; }
-
-    .section {
-      margin-top: 22px;
+      max-width: 680px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 24px;
+      border-radius: 24px;
+      padding: 34px 28px 26px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
     }
-    .section h2 {
-      margin: 0 0 16px;
-      font-size: 19px;
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
       letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--muted);
     }
     .platform-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 26px;
     }
     .plat-item {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       background: #f8fafc;
       border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 12px 15px;
-      text-align: center;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease,
-                  background-color 0.2s ease;
+      border-radius: 15px;
+      padding: 13px 8px 11px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease;
     }
     .plat-item:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       background: #ffffff;
       border-color: var(--brand, var(--primary));
-      box-shadow: 0 10px 24px var(--brand-shadow, rgba(37, 99, 235, 0.16));
+      box-shadow: 0 9px 20px var(--brand-shadow, rgba(37, 99, 235, 0.16));
     }
     .plat-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      flex-shrink: 0;
+      margin-bottom: 7px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
     }
     .plat-icon svg {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
       display: block;
     }
     .plat-icon.yt { background: #FF0000; }
@@ -206,14 +129,13 @@
 
     .plat-badge {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 10.5px;
+      top: 7px;
+      right: 7px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       line-height: 1.4;
-      letter-spacing: -0.01em;
     }
     .plat-badge.personal {
       background: #dbeafe;
@@ -224,356 +146,196 @@
       color: #ffffff;
     }
     .plat-name {
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--text);
-      line-height: 1.3;
+      line-height: 1.25;
+      white-space: nowrap;
     }
-    .plat-desc {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #64748b;
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .step-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .step-num {
+    .dl-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .step-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-    .step-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .code-tag {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #0f172a;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-    .privacy-box {
-      margin-top: 22px;
-      background: var(--soft-green);
-      border: 1px solid #bbf7d0;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      color: var(--green-text);
-      font-size: 13.5px;
-    }
-    .privacy-box strong {
-      display: block;
-      font-size: 14.5px;
-      margin-bottom: 4px;
-    }
-    .community {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-    }
-    .community p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .community strong { color: var(--text); }
-    .link-group {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-    }
-    .ext-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 10px;
+      width: 100%;
+      max-width: 410px;
+      padding: 16px 24px;
+      border-radius: 15px;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: #fff;
-      transition: background 0.15s ease;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
-    .ext-btn:hover { background: #f1f5f9; }
-    .ext-btn.ig {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
+    .dl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.36);
+      filter: brightness(1.03);
     }
-    .ext-btn.ig:hover { background: #1e293b; }
+    .dl-btn:active { transform: translateY(0); }
+    .version-meta {
+      display: none;
+      margin-top: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+    .privacy-note {
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
     footer {
-      margin-top: 28px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--subtle);
       text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
     }
-    @media (max-width: 720px) {
-      .hero { padding: 30px 18px 26px; }
-      .section { padding: 22px 16px; }
-      .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .plat-item { padding: 16px 10px 14px; }
-      .steps { grid-template-columns: 1fr; }
+    footer a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+    footer a:hover {
+      color: var(--primary);
+      background: #e2e8f0;
+    }
+    @media (max-width: 560px) {
+      .card { padding: 26px 18px 22px; border-radius: 20px; }
+      .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+      .plat-item { padding: 11px 8px 10px; }
+      .dl-btn { font-size: 15.5px; padding: 15px 18px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <div class="badge-row">
-        <span class="badge">✨ 100% 무료 공개 프로젝트 · API 키 불필요</span>
-        <span class="badge version" id="versionBadge">최신 버전 확인 중...</span>
-      </div>
-      <h1>미용실 멀티업로더</h1>
-      <p class="subtitle">
-        시술 영상 하나와 원고 한 번으로 <strong>8개 SNS 채널에 원클릭 동시 업로드</strong>하세요.<br />
-        복잡한 깃허브 화면 없이 아래 버튼 한 번으로 바로 내려받을 수 있습니다.
-      </p>
+  <main class="card">
+    <div class="top-badge">100% 무료 · 개인정보 미수집</div>
+    <h1>미용실 멀티업로더</h1>
+    <p class="subtitle">영상 하나로 8개 SNS 동시 업로드</p>
 
-      <div class="dl-single-wrap">
-        <a id="btnDownload" class="dl-btn-unified" href="https://github.com/pentagon-51/salon-multi-uploader/releases/latest" target="_blank" rel="noopener noreferrer">
-          <span class="dl-btn-main">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            무료 다운로드 (Mac · Windows 공용)
-          </span>
-          <small id="downloadSub">최신 통합 배포판 받기</small>
-        </a>
+    <div class="platform-grid">
+      <div class="plat-item" style="--brand:#FF0000; --brand-shadow:rgba(255,0,0,0.16);">
+        <div class="plat-icon yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16.9 6.2c-.8-1.4-2.5-1.9-3.9-1.1L7.2 8.4c-1.4.8-1.9 2.5-1.1 3.9.4.7 1.1 1.2 1.8 1.4l-.8.5c-1.4.8-1.9 2.5-1.1 3.9.8 1.4 2.5 1.9 3.9 1.1l5.8-3.3c1.4-.8 1.9-2.5 1.1-3.9-.4-.7-1.1-1.2-1.8-1.4l.8-.5c1.4-.8 1.9-2.5 1.1-3.9z" fill="#ffffff" fill-opacity="0.22" />
+            <polygon points="10,8.5 16.5,12 10,15.5" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="plat-name">유튜브 쇼츠</div>
       </div>
 
-      <div class="release-meta" id="releaseMeta">
-        릴리즈 페이지: <a href="https://github.com/pentagon-51/salon-multi-uploader/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases 바로가기 ↗</a>
+      <div class="plat-item" style="--brand:#03C75A; --brand-shadow:rgba(3,199,90,0.18);">
+        <div class="plat-icon naver" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 5h4.2l4.8 7.1V5H18.5v14h-4.2l-4.8-7.1V19H5.5V5z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="plat-name">네이버 블로그</div>
       </div>
-    </section>
 
-    <section class="section">
-      <h2>🚀 8개 핵심 플랫폼 원클릭 동시 업로드</h2>
-      <div class="platform-grid">
-        <div class="plat-item" style="--brand:#FF0000; --brand-shadow:rgba(255,0,0,0.16);">
-          <div class="plat-icon yt" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M16.9 6.2c-.8-1.4-2.5-1.9-3.9-1.1L7.2 8.4c-1.4.8-1.9 2.5-1.1 3.9.4.7 1.1 1.2 1.8 1.4l-.8.5c-1.4.8-1.9 2.5-1.1 3.9.8 1.4 2.5 1.9 3.9 1.1l5.8-3.3c1.4-.8 1.9-2.5 1.1-3.9-.4-.7-1.1-1.2-1.8-1.4l.8-.5c1.4-.8 1.9-2.5 1.1-3.9z" fill="#ffffff" fill-opacity="0.22" />
-              <polygon points="10,8.5 16.5,12 10,15.5" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">유튜브 쇼츠</div>
-          <span class="plat-desc">공식 무료 API</span>
+      <div class="plat-item" style="--brand:#03C75A; --brand-shadow:rgba(3,199,90,0.18);">
+        <div class="plat-icon clip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4.5" width="16" height="15" rx="4" stroke="#ffffff" stroke-width="2" />
+            <polygon points="10.2,8.8 16,12 10.2,15.2" fill="#ffffff" />
+          </svg>
         </div>
-
-        <div class="plat-item" style="--brand:#03C75A; --brand-shadow:rgba(3,199,90,0.18);">
-          <div class="plat-icon naver" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M5.5 5h4.2l4.8 7.1V5H18.5v14h-4.2l-4.8-7.1V19H5.5V5z" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">네이버 블로그</div>
-          <span class="plat-desc">6컷 사진·GIF·지도</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#03C75A; --brand-shadow:rgba(3,199,90,0.18);">
-          <div class="plat-icon clip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="4.5" width="16" height="15" rx="4" stroke="#ffffff" stroke-width="2" />
-              <polygon points="10.2,8.8 16,12 10.2,15.2" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">네이버 클립</div>
-          <span class="plat-desc">플레이스 연동 숏폼</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#E1306C; --brand-shadow:rgba(225,48,108,0.18);">
-          <div class="plat-icon ig" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="#ffffff" stroke-width="2" />
-              <circle cx="12" cy="12" r="3.6" stroke="#ffffff" stroke-width="2" />
-              <circle cx="16.8" cy="7.2" r="1.2" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">인스타그램</div>
-          <span class="plat-desc">릴스·위치·해시태그</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#000000; --brand-shadow:rgba(0,0,0,0.16);">
-          <div class="plat-icon tt" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M14.8 4.5v9.4a3.6 3.6 0 1 1-2.5-3.4V8a6.1 6.1 0 1 0 5 6V9.2c1.1.8 2.4 1.3 3.7 1.3V8c-1.9-.1-3.6-1.6-3.8-3.5h-2.4z" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">틱톡</div>
-          <span class="plat-desc">커버·위치 자동 입력</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#1877F2; --brand-shadow:rgba(24,119,242,0.18);">
-          <span class="plat-badge personal">개인</span>
-          <div class="plat-icon fb" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M13.7 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H8.3v2.8h2.4V20h3z" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">페이스북(개인)</div>
-          <span class="plat-desc">개인 릴스 업로드</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#1877F2; --brand-shadow:rgba(24,119,242,0.18);">
-          <span class="plat-badge page">매장</span>
-          <div class="plat-icon fb" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M13.7 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H8.3v2.8h2.4V20h3z" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">페이스북(매장)</div>
-          <span class="plat-desc">비즈니스 스위트 릴스</span>
-        </div>
-
-        <div class="plat-item" style="--brand:#E60023; --brand-shadow:rgba(230,0,35,0.18);">
-          <div class="plat-icon pin" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12.2 4C7.9 4 5.5 6.9 5.5 10.1c0 1.5.8 3.3 2.1 3.9.2.1.3 0 .4-.2l.3-1.2c0-.1 0-.2-.1-.4-.4-.5-.7-1.4-.7-2.2 0-2.2 1.6-4.2 4.3-4.2 2.3 0 3.9 1.5 3.9 3.6 0 2.5-1.2 4.3-2.9 4.3-.9 0-1.6-.7-1.4-1.7.3-1.1.8-2.3.8-3.1 0-.7-.4-1.3-1.2-1.3-1 0-1.7 1-1.7 2.3 0 .8.3 1.4.3 1.4l-1.1 4.7c-.3 1.3-.1 3 .1 3.2.1.1.2.1.2 0 .1-.1 1.3-1.6 1.7-3.1l.6-2.2c.3.6 1.2 1.1 2.2 1.1 2.9 0 5-2.6 5-6C18.3 6.4 15.8 4 12.2 4z" fill="#ffffff" />
-            </svg>
-          </div>
-          <div class="plat-name">핀터레스트</div>
-          <span class="plat-desc">보드·링크 자동 연결</span>
-        </div>
+        <div class="plat-name">네이버 클립</div>
       </div>
-    </section>
 
-    <section class="section">
-      <h2>🛠️ 3단계 초간단 설치 안내</h2>
-      <div class="steps">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>다운로드 후 압축 풀기</h3>
-          <p>내려받은 ZIP 파일의 압축을 바탕화면 등 편한 폴더에 풀어 주세요.</p>
+      <div class="plat-item" style="--brand:#E1306C; --brand-shadow:rgba(225,48,108,0.18);">
+        <div class="plat-icon ig" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="#ffffff" stroke-width="2" />
+            <circle cx="12" cy="12" r="3.6" stroke="#ffffff" stroke-width="2" />
+            <circle cx="16.8" cy="7.2" r="1.2" fill="#ffffff" />
+          </svg>
         </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>최초 1회 설치 실행</h3>
-          <p>
-            운영체제에 맞는 설치 파일을 한 번만 더블클릭해 주세요.<br />
-            <span class="code-tag">Mac: 2-1. 맥북 최초설치</span><br />
-            <span class="code-tag">Win: 1-1. 윈도우 최초설치</span>
-          </p>
+        <div class="plat-name">인스타그램</div>
+      </div>
+
+      <div class="plat-item" style="--brand:#000000; --brand-shadow:rgba(0,0,0,0.16);">
+        <div class="plat-icon tt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M14.8 4.5v9.4a3.6 3.6 0 1 1-2.5-3.4V8a6.1 6.1 0 1 0 5 6V9.2c1.1.8 2.4 1.3 3.7 1.3V8c-1.9-.1-3.6-1.6-3.8-3.5h-2.4z" fill="#ffffff" />
+          </svg>
         </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>프로그램 실행 및 사용</h3>
-          <p>
-            실행 파일을 누르면 브라우저 대시보드가 자동으로 열립니다.<br />
-            <span class="code-tag">Mac: 2-2. 맥북 프로그램 실행</span><br />
-            <span class="code-tag">Win: 1-2. 윈도우 프로그램 실행</span>
-          </p>
+        <div class="plat-name">틱톡</div>
+      </div>
+
+      <div class="plat-item" style="--brand:#1877F2; --brand-shadow:rgba(24,119,242,0.18);">
+        <span class="plat-badge personal">개인</span>
+        <div class="plat-icon fb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13.7 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H8.3v2.8h2.4V20h3z" fill="#ffffff" />
+          </svg>
         </div>
+        <div class="plat-name">페이스북(개인)</div>
       </div>
-    </section>
 
-    <section class="privacy-box">
-      <strong>🔒 개인정보 미수집 및 100% 내 PC 로컬 실행 안내</strong>
-      SNS 아이디·비밀번호·로그인 세션·시술 영상·매장 정보 등 모든 개인 데이터는 원장님 PC 내부에만 안전하게 저장되며 외부 서버로 절대 수집·전송되지 않습니다. (프로그램 개선을 위해 개인을 식별할 수 없는 익명 실행 여부·OS·버전 정보만 최소한으로 집계될 수 있습니다.)
-    </section>
-
-    <section class="community">
-      <div>
-        <strong>공식 채널 &amp; 업데이트 소식</strong>
-        <p>사용법·업데이트 안내와 원장님 소통은 공식 채널에서 확인해 주세요.</p>
+      <div class="plat-item" style="--brand:#1877F2; --brand-shadow:rgba(24,119,242,0.18);">
+        <span class="plat-badge page">매장</span>
+        <div class="plat-icon fb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13.7 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H8.3v2.8h2.4V20h3z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="plat-name">페이스북(매장)</div>
       </div>
-      <div class="link-group">
-        <a class="ext-btn ig" href="https://www.instagram.com/hair_auto_lab/" target="_blank" rel="noopener noreferrer">📸 인스타그램 @hair_auto_lab</a>
-        <a class="ext-btn" href="https://open.kakao.com/o/gixPiVXi" target="_blank" rel="noopener noreferrer">💬 공식 소통·업데이트방</a>
-      </div>
-    </section>
 
-    <footer>
-      © 미용실 멀티업로더 · 오픈소스 무료 공개 프로젝트 (<a href="https://github.com/pentagon-51/salon-multi-uploader" target="_blank" rel="noopener noreferrer" style="color:inherit;">pentagon-51/salon-multi-uploader</a>)
-    </footer>
+      <div class="plat-item" style="--brand:#E60023; --brand-shadow:rgba(230,0,35,0.18);">
+        <div class="plat-icon pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12.2 4C7.9 4 5.5 6.9 5.5 10.1c0 1.5.8 3.3 2.1 3.9.2.1.3 0 .4-.2l.3-1.2c0-.1 0-.2-.1-.4-.4-.5-.7-1.4-.7-2.2 0-2.2 1.6-4.2 4.3-4.2 2.3 0 3.9 1.5 3.9 3.6 0 2.5-1.2 4.3-2.9 4.3-.9 0-1.6-.7-1.4-1.7.3-1.1.8-2.3.8-3.1 0-.7-.4-1.3-1.2-1.3-1 0-1.7 1-1.7 2.3 0 .8.3 1.4.3 1.4l-1.1 4.7c-.3 1.3-.1 3 .1 3.2.1.1.2.1.2 0 .1-.1 1.3-1.6 1.7-3.1l.6-2.2c.3.6 1.2 1.1 2.2 1.1 2.9 0 5-2.6 5-6C18.3 6.4 15.8 4 12.2 4z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="plat-name">핀터레스트</div>
+      </div>
+    </div>
+
+    <a id="btnDownload" class="dl-btn" href="https://github.com/pentagon-51/salon-multi-uploader/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">
+      ⬇️ 프로그램 다운로드 (Windows · Mac 공용)
+    </a>
+    <div id="versionMeta" class="version-meta"></div>
+
+    <p class="privacy-note">개인정보를 수집하지 않으며, 모든 설정과 로그인 정보는 내 PC에만 안전하게 저장됩니다.</p>
   </main>
+
+  <footer>
+    <a href="https://www.instagram.com/hair_auto_lab/" target="_blank" rel="noopener noreferrer">@hair_auto_lab</a>
+    ·
+    <a href="https://open.kakao.com/o/gixPiVXi" target="_blank" rel="noopener noreferrer">[💬 질문·소통방]</a>
+  </footer>
 
   <script>
     (function () {
-      const REPO_OWNER = "pentagon-51";
-      const REPO_NAME = "salon-multi-uploader";
-      const RELEASES_FALLBACK = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
-      const API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
+      const VERSION_JSON_URL = "https://raw.githubusercontent.com/pentagon-51/salon-multi-uploader/main/version.json";
+      const metaEl = document.getElementById("versionMeta");
+      if (!metaEl) return;
 
-      const versionBadge = document.getElementById("versionBadge");
-      const btnDownload = document.getElementById("btnDownload");
-      const downloadSub = document.getElementById("downloadSub");
-      const releaseMeta = document.getElementById("releaseMeta");
-
-      function pickUniversalZipUrl(assets) {
-        if (!Array.isArray(assets) || !assets.length) return "";
-        const valid = assets
-          .filter(a => a && a.browser_download_url)
-          .map(a => ({ name: String(a.name || "").toLowerCase(), url: a.browser_download_url }));
-        const zipAsset = valid.find(a => a.name.endsWith(".zip"));
-        return zipAsset ? zipAsset.url : (valid[0] ? valid[0].url : "");
-      }
-
-      fetch(API_URL, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
-        .then(res => {
+      fetch(VERSION_JSON_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (res) {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
-        .then(rel => {
-          const tag = rel.tag_name || rel.name || "";
-          const published = rel.published_at ? String(rel.published_at).slice(0, 10) : "";
-          const releaseUrl = rel.html_url || RELEASES_FALLBACK;
-          const downloadUrl = pickUniversalZipUrl(rel.assets) || rel.zipball_url || releaseUrl;
-
-          if (tag) {
-            versionBadge.textContent = `최신 버전 ${tag}${published ? " · " + published : ""}`;
-            downloadSub.textContent = `최신 통합 배포판 ${tag} 받기`;
-          } else {
-            versionBadge.textContent = "최신 릴리즈 준비 완료";
-            downloadSub.textContent = "최신 통합 배포판 받기";
-          }
-
-          btnDownload.href = downloadUrl;
-          releaseMeta.innerHTML = `최신 릴리즈: <a href="${releaseUrl}" target="_blank" rel="noopener noreferrer">${tag || "Releases"} 안내 보기 ↗</a>`;
+        .then(function (info) {
+          const ver = String((info && info.version) || "").trim().replace(/^v/i, "");
+          const rawDate = String((info && info.updated_at) || "").trim();
+          const dotDate = rawDate ? rawDate.replace(/-/g, ".") : "";
+          if (!ver) return;
+          metaEl.textContent = dotDate ? ("v" + ver + " · " + dotDate) : ("v" + ver);
+          metaEl.style.display = "block";
         })
-        .catch(() => {
-          versionBadge.textContent = "최신 버전 GitHub 릴리즈 연동";
-          downloadSub.textContent = "GitHub Releases에서 최신 통합 배포판 받기";
-          btnDownload.href = RELEASES_FALLBACK;
+        .catch(function () {
+          metaEl.style.display = "none";
         });
     })();
   </script>

@@ -1,8 +1,10 @@
 import os
 import re
+import ssl
 import sys
 import json
 import time
+import base64
 import queue
 import shutil
 import zipfile
@@ -10,6 +12,7 @@ import tempfile
 import threading
 import subprocess
 import py_compile
+import urllib.parse
 import urllib.request
 import urllib.error
 
@@ -18,6 +21,15 @@ VERSION_JSON_FILE = os.path.join(BASE_DIR, "version.json")
 INSTALLED_MARKER = os.path.join(BASE_DIR, ".installed_done")
 
 PUBLIC_REPO_URL = "https://github.com/pentagon-51/salon-multi-uploader.git"
+
+# SSL 검증 오류(구형 OS CA 누락, 백신 HTTPS 감시 등) 발생 시에만 제한적으로 비검증 폴백을 허용하는 공식 GitHub 호스트
+ALLOWED_SSL_FALLBACK_HOSTS = {
+    "raw.githubusercontent.com",
+    "github.com",
+    "codeload.github.com",
+    "api.github.com",
+    "objects.githubusercontent.com",
+}
 
 DEFAULT_RELEASE_INFO = {
     "version": "1.0.0",
@@ -147,27 +159,101 @@ def read_local_version():
     return load_release_info().get("version", "1.0.0")
 
 
-def fetch_remote_release_info(repo_url=None, branch="main", timeout=4):
-    """퍼블릭 GitHub main 브랜치의 raw version.json을 조회 (실패 시 예외 발생 -> 호출부에서 안전 처리)"""
+def _is_ssl_verify_error(exc):
+    """ssl.SSLError 또는 CERTIFICATE_VERIFY_FAILED 계열 URLError 여부 판별"""
+    if isinstance(exc, ssl.SSLError):
+        return True
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, ssl.SSLError):
+            return True
+        msg = f"{exc} {reason or ''}".upper()
+        if any(k in msg for k in ("SSL", "CERTIFICATE", "CERT_VERIFY", "LOCAL ISSUER")):
+            return True
+    msg_all = str(exc or "").upper()
+    return any(k in msg_all for k in ("CERTIFICATE_VERIFY_FAILED", "UNABLE TO GET LOCAL ISSUER CERTIFICATE"))
+
+
+def _urlopen_with_ssl_fallback(req, timeout=10):
+    """3단계 SSL 자동 복구 공용 HTTP 통신기:
+    1) 시스템 기본 CA 검증(ssl.create_default_context)
+    2) SSL 오류 시 certifi CA 번들 검증(ssl.create_default_context(cafile=certifi.where()))
+    3) 여전히 SSL 오류이면 공식 GitHub 화이트리스트 호스트에 한해 비검증 폴백"""
+    try:
+        ctx_default = ssl.create_default_context()
+        return urllib.request.urlopen(req, timeout=timeout, context=ctx_default)
+    except Exception as first_err:
+        if not _is_ssl_verify_error(first_err):
+            raise
+        last_err = first_err
+
+    # 2단계: certifi CA 번들 검증 재시도
+    try:
+        import certifi  # type: ignore
+
+        ctx_certifi = ssl.create_default_context(cafile=certifi.where())
+        return urllib.request.urlopen(req, timeout=timeout, context=ctx_certifi)
+    except ImportError:
+        pass
+    except Exception as certifi_err:
+        if not _is_ssl_verify_error(certifi_err):
+            raise
+        last_err = certifi_err
+
+    # 3단계: 공식 GitHub 화이트리스트 도메인 한정 비검증 폴백 (화이트리스트 외 도메인은 폴백 금지)
+    req_url = req.full_url if hasattr(req, "full_url") else str(req)
+    hostname = (urllib.parse.urlparse(req_url).hostname or "").strip().lower()
+    if hostname in ALLOWED_SSL_FALLBACK_HOSTS:
+        ctx_unverified = ssl._create_unverified_context()
+        return urllib.request.urlopen(req, timeout=timeout, context=ctx_unverified)
+
+    raise last_err
+
+
+def fetch_remote_release_info(repo_url=None, branch="main", timeout=10):
+    """퍼블릭 GitHub main 브랜치의 version.json을 조회 (1순위 raw.githubusercontent.com → 2순위 GitHub Contents API)"""
     owner, repo = parse_github_owner_repo(repo_url)
+    headers = {
+        "User-Agent": "Salon-Multi-Uploader-Updater",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    }
+
+    # 1순위: raw.githubusercontent.com 직접 조회
     raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/version.json?t={int(time.time())}"
-    req = urllib.request.Request(
-        raw_url,
-        headers={
-            "User-Agent": "Salon-Multi-Uploader-Updater",
-            "Cache-Control": "no-cache",
-            "Pragma": "no-cache",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw_text = resp.read().decode("utf-8", errors="replace")
-    data = json.loads(raw_text)
-    if not isinstance(data, dict) or not str(data.get("version") or "").strip():
-        raise ValueError("원격 version.json 형식이 올바르지 않습니다.")
-    return data
+    raw_err = None
+    try:
+        req = urllib.request.Request(raw_url, headers=headers)
+        with _urlopen_with_ssl_fallback(req, timeout=timeout) as resp:
+            raw_text = resp.read().decode("utf-8", errors="replace")
+        data = json.loads(raw_text)
+        if isinstance(data, dict) and str(data.get("version") or "").strip():
+            return data
+        raw_err = ValueError("원격 version.json 형식이 올바르지 않습니다.")
+    except Exception as e:
+        raw_err = e
+
+    # 2순위 폴백: GitHub Contents API 조회 후 base64 디코딩
+    api_url = f"https://api.github.com/repos/{owner}/{repo}/contents/version.json?ref={branch}"
+    try:
+        api_headers = dict(headers)
+        api_headers["Accept"] = "application/vnd.github+json"
+        api_req = urllib.request.Request(api_url, headers=api_headers)
+        with _urlopen_with_ssl_fallback(api_req, timeout=timeout) as resp:
+            api_payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+        b64_content = str(api_payload.get("content") or "").strip()
+        if not b64_content:
+            raise ValueError("GitHub Contents API 응답에 content가 비어 있습니다.")
+        decoded_text = base64.b64decode(b64_content).decode("utf-8", errors="replace")
+        data = json.loads(decoded_text)
+        if not isinstance(data, dict) or not str(data.get("version") or "").strip():
+            raise ValueError("GitHub Contents API version.json 형식이 올바르지 않습니다.")
+        return data
+    except Exception as api_err:
+        raise RuntimeError(f"raw 조회 실패({raw_err}) / API 폴백 실패({api_err})")
 
 
-def check_public_update(branch="main", timeout=4):
+def check_public_update(branch="main", timeout=10):
     """원격 version.json과 로컬 version.json 비교 (오프라인/빈 저장소에서도 절대 앱 중단 없음)"""
     local_info = load_release_info()
     local_v = local_info.get("version", "1.0.0")
@@ -269,7 +355,7 @@ def refresh_windows_desktop_shortcut(dest_base):
 
 
 def ensure_runtime_packages(report=None):
-    """기존 배포판 사용자 원클릭 업데이트 시 영상 호환 모듈(imageio-ffmpeg) 미설치면 조용히 자동 설치.
+    """기존 배포판 사용자 원클릭 업데이트 시 필수 런타임 모듈(imageio-ffmpeg, certifi) 미설치면 조용히 자동 설치.
     오프라인/일시 오류 시 업데이트 전체를 실패시키지 않고 경고만 보고 후 정상 완료."""
     def _rep(pct, msg):
         if callable(report):
@@ -278,13 +364,21 @@ def ensure_runtime_packages(report=None):
             except Exception:
                 pass
 
+    missing_pkgs = []
     try:
         import imageio_ffmpeg  # noqa: F401
-        return {"ok": True, "already_installed": True}
     except Exception:
-        pass
+        missing_pkgs.append("imageio-ffmpeg")
+    try:
+        import certifi  # noqa: F401
+    except Exception:
+        missing_pkgs.append("certifi")
 
-    _rep(95, "영상 호환 모듈(imageio-ffmpeg) 자동 설치 중...")
+    if not missing_pkgs:
+        return {"ok": True, "already_installed": True}
+
+    pkg_label = ", ".join(missing_pkgs)
+    _rep(95, f"필수 런타임 모듈({pkg_label}) 자동 설치 중...")
     run_kwargs = {
         "capture_output": True,
         "text": True,
@@ -299,22 +393,22 @@ def ensure_runtime_packages(report=None):
         if os.path.isfile(cand_py):
             py_exe = cand_py
 
-    cmd = [py_exe, "-m", "pip", "install", "--quiet", "imageio-ffmpeg"]
+    cmd = [py_exe, "-m", "pip", "install", "--quiet"] + missing_pkgs
     try:
         proc = subprocess.run(cmd, **run_kwargs)
         if proc.returncode == 0:
-            _rep(97, "영상 호환 모듈(imageio-ffmpeg) 자동 설치 완료!")
-            return {"ok": True, "installed": True}
+            _rep(97, f"필수 런타임 모듈({pkg_label}) 자동 설치 완료!")
+            return {"ok": True, "installed": True, "packages": missing_pkgs}
         if sys.platform == "darwin":
-            retry_cmd = [py_exe, "-m", "pip", "install", "--break-system-packages", "--quiet", "imageio-ffmpeg"]
+            retry_cmd = [py_exe, "-m", "pip", "install", "--break-system-packages", "--quiet"] + missing_pkgs
             proc2 = subprocess.run(retry_cmd, **run_kwargs)
             if proc2.returncode == 0:
-                _rep(97, "영상 호환 모듈(imageio-ffmpeg) 자동 설치 완료!")
-                return {"ok": True, "installed": True}
-        _rep(97, "⚠️ 영상 호환 모듈(imageio-ffmpeg) 자동 설치를 건너뛰었습니다 (업데이트는 정상 완료).")
+                _rep(97, f"필수 런타임 모듈({pkg_label}) 자동 설치 완료!")
+                return {"ok": True, "installed": True, "packages": missing_pkgs}
+        _rep(97, f"⚠️ 필수 런타임 모듈({pkg_label}) 자동 설치를 건너뛰었습니다 (업데이트는 정상 완료).")
         return {"ok": False, "warning": True}
     except Exception as e:
-        _rep(97, f"⚠️ 영상 호환 모듈(imageio-ffmpeg) 자동 설치 중 경고({e}) — 업데이트는 정상 완료됩니다.")
+        _rep(97, f"⚠️ 필수 런타임 모듈({pkg_label}) 자동 설치 중 경고({e}) — 업데이트는 정상 완료됩니다.")
         return {"ok": False, "warning": str(e)}
 
 
@@ -344,7 +438,7 @@ def apply_public_update(branch="main", report=None, target_dir=None, timeout=30)
         )
         zip_path = os.path.join(tmp_dir, "release_main.zip")
         _report(25, "GitHub에서 최신 코드 ZIP 다운로드 중...")
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _urlopen_with_ssl_fallback(req, timeout=timeout) as resp:
             total_len = int(resp.headers.get("Content-Length") or 0)
             downloaded = 0
             with open(zip_path, "wb") as out_f:
@@ -552,7 +646,7 @@ def main():
     if os.path.exists(os.path.join(BASE_DIR, ".git")):
         sys.exit(0)
 
-    res = check_public_update(timeout=3)
+    res = check_public_update(timeout=6)
     if not res.get("ok") or not res.get("has_update"):
         sys.exit(0)
 

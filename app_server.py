@@ -4059,7 +4059,7 @@ def worker_auth_check(payload):
                     pass
 
             if not _is_stop_requested(my_run_id) and not context_closed[0] and not all_tabs_closed[0]:
-                log('🔑 [통합 로그인] 열린 브라우저 창에서 로그인을 완료한 뒤 창 [X]로 닫아주세요. 닫는 즉시 로그인 상태를 정밀 확인합니다!')
+                log('🔑 [통합 로그인] 열린 브라우저 창에서 로그인을 마친 뒤 메인화면이 완벽히 뜨고 창 우측 상단 [X]로 꺼주세요. 닫는 즉시 로그인 상태를 정밀 확인합니다!')
                 if any(k in ('naver', 'clip') for k, _, _, _ in requested_items):
                     log("💡 [네이버 로그인 안내] 네이버 로그인 시 반드시 '로그인 상태 유지'를 체크해 주세요!")
                 if any(k in ('fb', 'fb_page') for k, _, _, _ in requested_items):
@@ -4079,7 +4079,7 @@ def worker_auth_check(payload):
                     break
 
                 now_ts = time.time()
-                if now_ts - last_sync_ts >= 2.0:
+                if now_ts - last_sync_ts >= 1.0:
                     try:
                         _capture_open_tabs_diag(context)
                         _sync_and_enforce_checked(context)
@@ -6112,7 +6112,7 @@ class AppHandler(BaseHTTPRequestHandler):
         elif clean_path == '/api/release_info':
             self.send_json({'ok': True, 'info': load_release_info()})
         elif clean_path == '/api/check_update':
-            self.send_json(check_public_update(timeout=4))
+            self.send_json(check_public_update(timeout=10))
         elif clean_path == '/api/storage_info':
             self.send_json(get_done_storage_info())
         elif clean_path == '/api/history':

@@ -394,7 +394,7 @@
             <span class="cmd-label">① 필수 파이썬 패키지 설치</span>
             <button type="button" class="btn-copy" onclick="copyCmd('cmdPip')">복사</button>
           </div>
-          <pre class="cmd-code" id="cmdPip">python -m pip install --upgrade pip playwright opencv-python pillow pyperclip google-api-python-client google-auth-oauthlib imageio-ffmpeg</pre>
+          <pre class="cmd-code" id="cmdPip">python -m pip install --upgrade pip playwright opencv-python pillow pyperclip google-api-python-client google-auth-oauthlib imageio-ffmpeg certifi</pre>
         </div>
 
         <div class="cmd-card">
@@ -410,7 +410,7 @@
             <span class="cmd-label">⚡ 한 번에 실행하기 (① + ② 통합 명령어)</span>
             <button type="button" class="btn-copy" onclick="copyCmd('cmdAll')">복사</button>
           </div>
-          <pre class="cmd-code" id="cmdAll">python -m pip install --upgrade pip playwright opencv-python pillow pyperclip google-api-python-client google-auth-oauthlib imageio-ffmpeg && python -m playwright install chromium</pre>
+          <pre class="cmd-code" id="cmdAll">python -m pip install --upgrade pip playwright opencv-python pillow pyperclip google-api-python-client google-auth-oauthlib imageio-ffmpeg certifi && python -m playwright install chromium</pre>
         </div>
       </div>
     </details>
@@ -424,7 +424,7 @@
 <div class="toast" id="copyToast">✅ 명령어가 클립보드에 복사되었습니다!</div>
 
 <script>
-const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.22","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
+const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.23","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
 
 let toastTimer = null;
 function showToast(msg) {
