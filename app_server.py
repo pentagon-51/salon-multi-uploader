@@ -156,7 +156,7 @@ def log(msg):
     print(msg, flush=True)
 
 ESSENTIAL_ITEMS = {
-    'app_server.py', 'app_ui.html', 'os_utils.py', 'auto_updater.py', 'telemetry.py',
+    'app_server.py', 'app_ui.html', 'os_utils.py', 'auto_updater.py', 'telemetry.py', 'launcher.py',
     '2-1. 맥북 최초설치.command', '2-2. 맥북 프로그램 실행.command',
     'version.json', 'LICENSE.txt', '.gitignore', '.gitattributes',
     '0. 처음사용자 안내서.html', '1-1. 윈도우 최초설치.bat', '1-2. 윈도우 프로그램 실행.bat', '.installed_done', '_설치완료_보관함',

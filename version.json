@@ -1,7 +1,7 @@
 {
-  "version": "1.0.25",
-  "updated_at": "2026-11-30",
-  "changelog": "업데이트",
+  "version": "1.0.26",
+  "updated_at": "2026-12-01",
+  "changelog": "로딩 화면 추가 및 네이버 블로그 안정화",
   "author": "@hair_auto_lab",
   "repo_url": "https://github.com/pentagon-51/salon-multi-uploader.git",
   "notion_url": "#",

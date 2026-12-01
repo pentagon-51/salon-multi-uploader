@@ -53,14 +53,5 @@ if not defined PYTHONW_EXE (
     exit /b 1
 )
 
-start /wait "" "%PYTHONW_EXE%" "%~dp0auto_updater.py"
-
-for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":8765 " ^| findstr "LISTENING"') do (
-    if not "%%a"=="0" taskkill /F /PID %%a >nul 2>&1
-)
-
-start "" "%PYTHONW_EXE%" "%~dp0app_server.py" > "%~dp0app.log" 2>&1
-
-powershell -NoProfile -Command "for($i=0;$i -lt 25;$i++){try{$c=New-Object Net.Sockets.TcpClient;$ar=$c.BeginConnect('127.0.0.1',8765,$null,$null);if($ar.AsyncWaitHandle.WaitOne(200,$false) -and $c.Connected){$c.Close();break};$c.Close()}catch{};Start-Sleep -Milliseconds 300}" >nul 2>&1
-start "" "http://127.0.0.1:8765"
+start "" "%PYTHONW_EXE%" "%~dp0launcher.py"
 exit

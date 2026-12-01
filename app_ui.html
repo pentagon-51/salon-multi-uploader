@@ -787,9 +787,9 @@
       </div>
       <div class="wiz-progress-track"><div class="wiz-progress-fill" id="wizProgressFill"></div></div>
       <div class="wiz-step-pills">
-        <button type="button" class="wiz-step-pill active" id="wizPill0" onclick="goWizardStep(0)">1. 플랫폼·로그인</button>
-        <button type="button" class="wiz-step-pill" id="wizPill1" onclick="goWizardStep(1)">2. 기본정보·프로필</button>
-        <button type="button" class="wiz-step-pill" id="wizPill2" onclick="goWizardStep(2)">3. 프롬프트·체험</button>
+        <button type="button" class="wiz-step-pill active" id="wizPill0" onclick="goWizardStep(0)">1. 플랫폼 · 로그인</button>
+        <button type="button" class="wiz-step-pill" id="wizPill1" onclick="goWizardStep(1)">2. 매장 · 채널 설정</button>
+        <button type="button" class="wiz-step-pill" id="wizPill2" onclick="goWizardStep(2)">3. AI 프롬프트</button>
       </div>
     </div>
 
@@ -814,6 +814,7 @@
           </div>
           <div class="wiz-info-callout" style="margin-top:10px; margin-bottom:0; background:#fff;">
             • 열린 브라우저 창에서 로그인(로그인 상태 유지 체크)을 마친 뒤 <span style="color:#dc2626; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창 우측 상단 <b>X</b>로 꺼주세요. 자동으로 영구 저장됩니다.<br>
+            • 💡 네이버는 <b>패스키(지문·얼굴)</b> 또는 <b>QR 로그인</b> + <b>'로그인 상태 유지'</b> 체크를 권장합니다. (보안 보호조치 예방)<br>
             • 네이버 블로그·네이버 클립, 페이스북(개인)·페이스북(매장)은 각각 같은 계정 쿠키를 공유해 한 번에 연결됩니다.
           </div>
         </div>
@@ -849,9 +850,9 @@
         </details>
       </div>
 
-      <!-- 2단계: 동선 중심 4개 카드 (매장 기본 정보 → SNS 프로필 복붙 → 네이버 블로그 한 번에 세팅 → 핀터레스트 설정) -->
+      <!-- 2단계: 기능 중심 3개 카드 (매장 기본 정보 → 네이버 블로그 설정 → SNS 채널별 준비) -->
       <div class="guide-pane" id="wizPane1">
-        <!-- 카드 1: 매장 기본 정보 (핵심 기본 정보 + 매장 상세 정보 통합) -->
+        <!-- 카드 1: 매장 기본 정보 (핵심 정보 + 대표 통합 링크 + 주소·위치·주차 통합) -->
         <div class="wiz-section-box" id="wizBasicInfoCard">
           <div class="wiz-section-title"><span>🏪 매장 기본 정보</span><span style="font-size:11px; color:#64748b; font-weight:600;">입력하는 즉시 자동 임시 저장됩니다</span></div>
           <div class="profile-grid">
@@ -875,6 +876,18 @@
             </div>
           </div>
 
+          <div style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 12px;">
+            <span class="field-label">대표 통합 링크 (인포크링크 URL)</span>
+            <div class="wiz-inline-btn-row">
+              <div class="prefix-input-wrap" style="flex:1;">
+                <span class="prefix-addon">https://link.inpock.co.kr/</span>
+                <input type="text" id="wizBookingUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', false)" onblur="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)" onchange="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)">
+              </div>
+              <button type="button" class="btn-tool" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:800; white-space:nowrap;" onclick="openInpockGuideModal()">🔗 인포크링크 만들기 가이드</button>
+            </div>
+            <span class="profile-hint">네이버 예약·카톡 상담·가격표를 한 번에 묶어두는 통합 링크입니다. (블로그·핀터레스트·유튜브에 자동 삽입)</span>
+          </div>
+
           <div class="profile-grid" style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 12px;">
             <div style="grid-column: span 2;">
               <span class="field-label">매장 주소</span>
@@ -891,42 +904,10 @@
           </div>
         </div>
 
-        <!-- 카드 2: SNS 프로필 복붙 & 사전 준비 바로가기 통합 (정적 배치로 입력 포커스 유지) -->
-        <div class="wiz-section-box" id="wizProfileBioCard">
-          <div class="wiz-section-title">
-            <span>✍️ SNS 프로필 복붙 (인스타 · 틱톡 · 페북 · 유튜브 소개 칸)</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;" onclick="copyTextById('wizBioUniversal')">📋 소개글 복사</button>
-              <button type="button" class="btn-tool" onclick="copyWizardBookingLinkOnly()">🔗 예약 링크만 복사</button>
-            </div>
-          </div>
-          <div style="margin-bottom:10px;">
-            <span class="field-label">대표 통합 링크 (인포크링크 URL)</span>
-            <div class="wiz-inline-btn-row">
-              <div class="prefix-input-wrap" style="flex:1;">
-                <span class="prefix-addon">https://link.inpock.co.kr/</span>
-                <input type="text" id="wizBookingUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', false)" onblur="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)" onchange="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)">
-              </div>
-              <button type="button" class="btn-tool" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:800; white-space:nowrap;" onclick="openInpockGuideModal()">🔗 인포크링크 만들기 가이드</button>
-            </div>
-            <span class="profile-hint">네이버 예약·카톡 상담·가격표를 한 번에 묶어두는 통합 링크입니다. 아직 없다면 우측 가이드 버튼으로 3분 만에 만들 수 있어요.</span>
-          </div>
-          <div class="wiz-copy-card" style="margin-bottom:0;">
-            <pre class="wiz-copy-pre" id="wizBioUniversal"></pre>
-          </div>
-          <div class="profile-hint" style="margin-top:8px; color:#4b5563; line-height:1.6;">
-            <div>💡 예약 링크는 인스타·페북·틱톡 프로필(웹사이트 칸)에 딱 1번만 넣어두세요.</div>
-            <div>💡 블로그·핀터레스트·유튜브는 글 올릴 때마다 프로그램이 자동으로 링크를 넣어드립니다.</div>
-          </div>
-          <div id="wizSnsPrepWrap" style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 12px; display: none;">
-            <div class="wiz-check-list" id="wizSnsPrepContainer"></div>
-          </div>
-        </div>
-
-        <!-- 카드 3: 네이버 블로그 한 번에 세팅 (1단계 미선택 시 전체 숨김) -->
+        <!-- 카드 2: 네이버 블로그 설정 (1단계 미선택 시 전체 숨김) -->
         <div class="wiz-section-box" id="wizNaverSectionCard">
           <div class="wiz-section-title">
-            <span>🟢 네이버 블로그 한 번에 세팅</span>
+            <span>🟢 네이버 블로그 설정</span>
             <a id="wizBlogManageLink" href="https://blog.naver.com/" target="_blank" rel="noopener noreferrer" class="btn-tool" style="text-decoration:none;">블로그 관리 열기 ↗</a>
           </div>
           <div class="profile-grid">
@@ -969,16 +950,13 @@
           </details>
         </div>
 
-        <!-- 카드 4: 핀터레스트 설정 (1단계 미선택 시 전체 숨김) -->
-        <div class="wiz-section-box" id="wizPinSectionCard" style="margin-bottom:0;">
+        <!-- 카드 3: SNS 채널별 준비 (핀터레스트 ID·보드 + 선택한 SNS 사전 준비 체크리스트·가이드 통합 · 선택 채널 없으면 숨김) -->
+        <div class="wiz-section-box" id="wizChannelPrepCard" style="margin-bottom:0;">
           <div class="wiz-section-title">
-            <span>📌 핀터레스트 설정</span>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-guide-sub" onclick="openPlatformGuideModal('pin')" title="초기 세팅 가이드 보기">가이드</button>
-              <a id="wizPinShortcutLink" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer" class="btn-tool" style="text-decoration:none; padding:4px 9px; font-size:11.5px;">핀터레스트 ↗</a>
-            </div>
+            <span>📌 SNS 채널별 준비</span>
+            <span style="font-size:11px; color:#64748b; font-weight:600;">1단계에서 선택한 채널만 표시됩니다</span>
           </div>
-          <div class="profile-grid">
+          <div class="profile-grid" id="wizPinFieldsWrap" style="margin-bottom:12px;">
             <div id="wizPinIdWrap">
               <span class="field-label">핀터레스트 주소 (또는 ID)</span>
               <div class="prefix-input-wrap">
@@ -991,22 +969,17 @@
               <input type="text" id="wizPinBoard" placeholder="예: 강남역 미용실 헤어스타일" oninput="onWizardFieldInput()">
             </div>
           </div>
-          <div style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 10px;">
-            <div class="wiz-check-item" style="margin-bottom:0;">
-              <div class="wiz-check-main">
-                <label><input type="checkbox" id="wizPrepPinChecked" onchange="toggleOnboardingCheck('prep_pin', this.checked)"> <span id="wizPrepPinLabel"><b>핀터레스트:</b> 스타일 모음 보드 1개 이상 생성 및 프로필 ID 확인</span></label>
-                <div class="wiz-check-hint">↳ 프로필 ID는 핀터레스트 내 프로필 주소(pinterest.com/아이디)의 뒷부분입니다.</div>
-              </div>
-            </div>
+          <div id="wizSnsPrepWrap" style="display:none;">
+            <div class="wiz-check-list" id="wizSnsPrepContainer"></div>
           </div>
         </div>
       </div>
 
-      <!-- 3단계: 나만의 '본문뽑기' 마스터 프롬프트 발급 (2모드: 기본 표준 vs 내 스타일 입히기) & 10초 체험 -->
+      <!-- 3단계: AI 프롬프트 (2모드: 기본 표준 vs 내 스타일 입히기) -->
       <div class="guide-pane" id="wizPane2">
-        <div class="wiz-section-box">
+        <div class="wiz-section-box" style="margin-bottom:0;">
           <div class="wiz-section-title">
-            <span>🤖 3단계: 나만의 '본문뽑기' 마스터 프롬프트 발급</span>
+            <span>🤖 3단계: AI 프롬프트</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <a href="https://chatgpt.com/" target="_blank" class="btn-tool" style="text-decoration:none; font-size:11.5px;">ChatGPT ↗</a>
               <a href="https://gemini.google.com/" target="_blank" class="btn-tool" style="text-decoration:none; font-size:11.5px;">Gemini ↗</a>
@@ -1067,15 +1040,6 @@
               </div>
               <pre class="wiz-copy-pre" id="wizCustomMasterPromptBox" style="max-height:240px;"></pre>
             </div>
-          </div>
-        </div>
-
-        <div class="wiz-section-box" style="margin-bottom:0;">
-          <div class="wiz-section-title"><span>🚦 설정 준비 상태 &amp; 10초 미리보기 체험</span></div>
-          <div class="wiz-ready-grid" id="wizReadinessGrid"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <button type="button" class="btn-submit btn-submit-secondary" style="flex:1.4; font-size:13px;" onclick="runSampleOnboardingPreview()">✨ 내 정보로 샘플 변환해 보기 (10초 체험)</button>
-            <button type="button" class="btn-submit" style="flex:1; font-size:13px;" onclick="completeOnboardingAndClose()">✅ 설정 완료 · 대시보드 시작</button>
           </div>
         </div>
       </div>
@@ -1209,9 +1173,9 @@ const PLATFORM_META = [
 ];
 
 const WIZARD_STEP_TITLES = [
-  '1단계 / 3단계 · 플랫폼 선택 & 로그인',
-  '2단계 / 3단계 · 기본정보 & 프로필·블로그 세팅',
-  '3단계 / 3단계 · 본문뽑기 마스터 프롬프트 & 10초 체험'
+  '1단계 / 3단계 · 플랫폼 · 로그인',
+  '2단계 / 3단계 · 매장 · 채널 설정',
+  '3단계 / 3단계 · AI 프롬프트'
 ];
 
 function statusIconAndTip(key, state, ageDays, extraReason) {
@@ -1786,9 +1750,12 @@ function applyEnabledPlatformsToUI() {
   const naverOn = enabledSet.has('naver');
   const pinOn = enabledSet.has('pin');
   const ytOn = enabledSet.has('yt');
+  const anyChannelPrep = ['clip', 'ig', 'tt', 'fb', 'fb_page', 'pin'].some(k => enabledSet.has(k));
   const showEl = (id, show) => { const el = document.getElementById(id); if (el) el.style.display = show ? 'block' : 'none'; };
   showEl('wizNaverSectionCard', naverOn);
-  showEl('wizPinSectionCard', pinOn);
+  showEl('wizChannelPrepCard', anyChannelPrep);
+  const pinFieldsEl = document.getElementById('wizPinFieldsWrap');
+  if (pinFieldsEl) pinFieldsEl.style.display = pinOn ? 'grid' : 'none';
   showEl('wizYtApiSection', ytOn);
   syncPreviewCardsVisibility();
 }
@@ -2071,30 +2038,6 @@ function getLiveWizardValues() {
   };
 }
 
-function buildUniversalSnsBio(v) {
-  // URL 제외 · 복붙 프로필 3줄 소개글 (한 줄 아이덴티티 우선 반영)
-  const secondLine = (v && v.specialty ? String(v.specialty).trim() : '') || '실제 시술 기록과 손질 팁을 공유합니다.';
-  return [
-    `${v.salon}${v.designer ? ' | ' + v.designer : ''}`,
-    secondLine,
-    `👇 예약·상담·가격표는 아래 링크 클릭`
-  ].join('\n');
-}
-
-function buildSnsShortBio(v) {
-  return buildUniversalSnsBio(v);
-}
-
-function copyWizardBookingLinkOnly() {
-  const v = getLiveWizardValues();
-  const url = (v.booking || '').trim();
-  if (!url) {
-    showAppToast('⚠️ 대표 통합 링크(인포크링크 URL)를 먼저 입력해 주세요.');
-    return;
-  }
-  copyRawText(url, '🔗 예약 링크만 클립보드에 복사되었습니다! 각 앱의 [웹사이트/링크] 칸에 붙여넣어 주세요.');
-}
-
 function buildDirectionsPostDraft(v) {
   const lines = [];
   lines.push(`안녕하세요, ${v.salon}${v.designer ? ' ' + v.designer : ''}입니다.`);
@@ -2369,7 +2312,6 @@ function updateWizardLivePreviews() {
   const styleGuideVal = (document.getElementById('wizCustomStyleGuide')?.value ?? currentProfile.custom_style_guide ?? '').trim();
   const customPromptEl = document.getElementById('wizCustomMasterPromptBox');
   if (customPromptEl) customPromptEl.innerText = buildCustomMasterPromptText(v, styleGuideVal, aiVideoType);
-  renderWizardReadiness(v);
   updateWizardProgress(v);
 }
 
@@ -2445,11 +2387,7 @@ function updateWizardProgress(vOpt) {
 function renderWizardStep2(v) {
   const enabled = new Set(currentEnabledPlatforms);
 
-  // 카드 2: 복붙 프로필 소개글 실시간 갱신
-  const bioEl = document.getElementById('wizBioUniversal');
-  if (bioEl) bioEl.textContent = buildUniversalSnsBio(v);
-
-  // 카드 2 하단: 선택한 SNS 사전 준비 체크리스트 (네이버 클립 · 인스타 · 틱톡 · 페북 개인/매장)
+  // 카드 3: 선택한 SNS 채널별 사전 준비 체크리스트 (클립 · 인스타 · 틱톡 · 페북 개인/매장 · 핀터레스트)
   const prepWrap = document.getElementById('wizSnsPrepWrap');
   const prepContainer = document.getElementById('wizSnsPrepContainer');
   if (prepContainer) {
@@ -2507,11 +2445,27 @@ function renderWizardStep2(v) {
         shortcutLabel: '비즈니스 스위트 ↗'
       }));
     }
+    if (enabled.has('pin')) {
+      const bNote = v.pinBoard ? `보드 <b>「${escapeHtml(v.pinBoard)}」</b> 생성` : '스타일 모음 보드 1개 이상 생성';
+      const pinUrl = v.pinId ? `https://kr.pinterest.com/${encodeURIComponent(v.pinId)}/` : 'https://kr.pinterest.com/';
+      prepItems.push(buildPrepRow({
+        key: 'pin',
+        labelHtml: `<b>핀터레스트:</b> ${bNote} 및 프로필 ID 확인`,
+        hintText: '↳ 프로필 ID는 핀터레스트 내 프로필 주소(pinterest.com/아이디)의 뒷부분입니다.',
+        hasGuide: true,
+        shortcutUrl: pinUrl,
+        shortcutLabel: '핀터레스트 ↗'
+      }));
+    }
     prepContainer.innerHTML = prepItems.join('');
-    if (prepWrap) prepWrap.style.display = prepItems.length ? 'block' : 'none';
+    if (prepWrap) {
+      prepWrap.style.display = prepItems.length ? 'block' : 'none';
+      prepWrap.style.borderTop = (enabled.has('pin') && prepItems.length) ? '1px solid #e5e7eb' : 'none';
+      prepWrap.style.paddingTop = (enabled.has('pin') && prepItems.length) ? '12px' : '0';
+    }
   }
 
-  // 카드 3: 네이버 블로그 관리 링크 · '오시는 길' 고정글 초안 & 체크 상태 갱신 (정적 <details> 접힘 상태 유지)
+  // 카드 2: 네이버 블로그 관리 링크 · '오시는 길' 고정글 초안 & 체크 상태 갱신 (정적 <details> 접힘 상태 유지)
   const blogManageLink = document.getElementById('wizBlogManageLink');
   if (blogManageLink) {
     blogManageLink.href = v.naverId ? `https://admin.blog.naver.com/${encodeURIComponent(v.naverId)}` : 'https://blog.naver.com/';
@@ -2522,19 +2476,6 @@ function renderWizardStep2(v) {
   if (dirCatEl) dirCatEl.checked = Boolean(onboardingChecks['directions_cat']);
   const dirMapEl = document.getElementById('wizDirectionsMapChecked');
   if (dirMapEl) dirMapEl.checked = Boolean(onboardingChecks['directions_map']);
-
-  // 카드 4: 핀터레스트 바로가기 링크 · 보드명 체크 라벨 & 체크 상태 갱신
-  const pinShortcutLink = document.getElementById('wizPinShortcutLink');
-  if (pinShortcutLink) {
-    pinShortcutLink.href = v.pinId ? `https://kr.pinterest.com/${encodeURIComponent(v.pinId)}/` : 'https://kr.pinterest.com/';
-  }
-  const prepPinChk = document.getElementById('wizPrepPinChecked');
-  if (prepPinChk) prepPinChk.checked = Boolean(onboardingChecks['prep_pin']);
-  const prepPinLbl = document.getElementById('wizPrepPinLabel');
-  if (prepPinLbl) {
-    const bNote = v.pinBoard ? `보드 <b>「${escapeHtml(v.pinBoard)}」</b> 생성` : '스타일 모음 보드 1개 이상 생성';
-    prepPinLbl.innerHTML = `<b>핀터레스트:</b> ${bNote} 및 프로필 ID 확인`;
-  }
 }
 
 const PLATFORM_SETUP_GUIDES = {
@@ -2632,23 +2573,6 @@ document.addEventListener('keydown', e => {
     }
   }
 });
-
-function renderWizardReadiness(v) {
-  const grid = document.getElementById('wizReadinessGrid');
-  if (!grid) return;
-  const st = latestSetupStatus || {};
-  const enabledBrowserPlats = currentEnabledPlatforms.filter(k => k !== 'yt');
-  const loggedInCount = enabledBrowserPlats.filter(k => st[k] === 'green').length;
-  const items = [
-    { label: '매장명 & 기본정보', ok: Boolean(v.salonRaw), detail: v.salonRaw ? v.salonRaw : '2단계에서 매장명 입력 필요' },
-    { label: '대표 통합 링크(인포크)', ok: Boolean(v.booking), detail: v.booking ? '연결됨' : '2단계에서 입력 권장' },
-    { label: '네이버 블로그 게시판', ok: !currentEnabledPlatforms.includes('naver') || v.cats.length > 0, detail: v.cats.length ? `${v.cats.length}개 등록` : '기본 게시판 사용' },
-    { label: '선택 플랫폼 로그인', ok: enabledBrowserPlats.length === 0 || loggedInCount === enabledBrowserPlats.length, detail: `${loggedInCount} / ${enabledBrowserPlats.length} 완료` }
-  ];
-  grid.innerHTML = items.map(it =>
-    `<div class="wiz-ready-item"><span>${it.label}</span><span style="color:${it.ok ? '#2563eb' : '#6b7280'};">${it.ok ? '🟢 준비 완료' : '🟡 확인 필요'} (${escapeHtml(it.detail)})</span></div>`
-  ).join('');
-}
 
 function setAutosaveBadge(text, isSaving) {
   const el = document.getElementById('wizAutosaveBadge');
@@ -2770,35 +2694,6 @@ function completeOnboardingAndClose() {
   });
 }
 
-function runSampleOnboardingPreview() {
-  const v = getLiveWizardValues();
-  if (!v.salonRaw) {
-    alert('⚠️ 샘플 변환 체험을 위해 2단계에서 매장명을 먼저 입력해 주세요!');
-    goWizardStep(1);
-    return;
-  }
-  const specSample = v.specialty ? `${v.specialty} 위주로 ` : '';
-  const sampleText = [
-    `아침마다 손질이 번거로웠던 고객님, ${specSample}라인과 결을 깔끔하게 정리해 드렸어요.`,
-    `모발 굵기와 두상 비율에 맞춰 불필요한 무게만 덜어내어 말리기만 해도 형태가 자연스럽게 잡힙니다.`,
-    `샴푸 후 두피부터 털어 말리고 모발 끝에만 에센스를 소량 발라 마무리해 주세요.`,
-    `#레이어드컷 #볼륨매직`
-  ].join('\n');
-
-  saveWizardDraftNow(true).then(d => {
-    if (d && d.ok) applyProfileToUI(d);
-    const srcEl = document.getElementById('sourceText');
-    if (srcEl) srcEl.value = sampleText;
-    document.getElementById('setupGuideModal').style.display = 'none';
-    const previewBtn = document.querySelector('button[onclick="transformData(this)"]');
-    transformData(previewBtn);
-    setTimeout(() => {
-      const sec = document.getElementById('previewSection');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 500);
-  });
-}
-
 function refreshSetupStatus(deep = false, force = false) {
   let endpoint = '/api/setup_status';
   if (deep) {
@@ -2872,7 +2767,6 @@ function refreshSetupStatus(deep = false, force = false) {
       }
     }
     const liveV = getLiveWizardValues();
-    renderWizardReadiness(liveV);
     updateWizardProgress(liveV);
   }).catch(() => {});
 }
@@ -3024,7 +2918,7 @@ function loginSinglePlatform(key) {
   .then(r => r.json()).then(d => {
     if (!d.ok) alert(d.msg);
     else {
-      const naverTip = (key === 'naver' || key === 'clip') ? " (네이버 로그인 시 반드시 '로그인 상태 유지' 체크!)" : '';
+      const naverTip = (key === 'naver' || key === 'clip') ? " (💡 네이버는 패스키·QR 로그인 + '로그인 상태 유지' 체크 권장!)" : '';
       const fbTip = (key === 'fb' || key === 'fb_page') ? ' (페이스북 메인 피드 화면을 확인한 뒤 창을 닫아 주세요!)' : '';
       showAppToast(`🔐 [${escapeHtml(label)}] 단독 로그인 창을 열었습니다. 로그인 후 <span style="color:#fca5a5; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창(X)을 꺼주세요.${naverTip}${fbTip}`, true);
     }
@@ -3061,7 +2955,7 @@ function loginMissingPlatforms() {
   .then(r => r.json()).then(d => {
     if (!d.ok) alert(d.msg);
     else {
-      const naverTip = (flags.use_naver || flags.use_clip) ? " · 네이버 로그인 시 반드시 '로그인 상태 유지' 체크!" : '';
+      const naverTip = (flags.use_naver || flags.use_clip) ? " · 네이버는 패스키·QR 로그인 + '로그인 상태 유지' 체크 권장!" : '';
       const fbTip = (flags.use_fb || flags.use_fb_page) ? ' · 페이스북은 메인 피드 화면을 확인한 뒤 창을 닫아 주세요!' : '';
       showAppToast(`🔐 전용 크롬 1창에 선택한 미로그인 SNS 탭만 순서대로 띄웁니다. 로그인 후 <span style="color:#fca5a5; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창(X)을 꺼주세요!${naverTip}${fbTip}`, true);
     }

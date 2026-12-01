@@ -317,20 +317,51 @@ def is_allowed_code_file(rel_path, skip_install_files=False):
 
 def refresh_windows_desktop_shortcut(dest_base):
     """Windows 환경에서 바탕화면에 기존 '미용실 멀티업로더.lnk' 바로가기가 존재하면
-    타겟 경로를 최신 '1-2. 윈도우 프로그램 실행.bat'으로 자동 갱신 (기존 사용자 호환 보호)"""
+    pythonw.exe + launcher.py(검은 CMD 창 없는 스플래시 실행)로 자동 갱신하고,
+    pythonw.exe 미탐지 시에만 '1-2. 윈도우 프로그램 실행.bat'으로 안전 폴백."""
     if sys.platform != "win32":
         return False
-    target_bat = os.path.join(os.path.abspath(dest_base), "1-2. 윈도우 프로그램 실행.bat")
-    if not os.path.isfile(target_bat):
+    abs_base = os.path.abspath(dest_base)
+    launcher_py = os.path.join(abs_base, "launcher.py")
+    target_bat = os.path.join(abs_base, "1-2. 윈도우 프로그램 실행.bat")
+    if not os.path.isfile(launcher_py) and not os.path.isfile(target_bat):
         return False
+
+    # 설치된 pythonw.exe 경로 탐색
+    pyw_path = ""
+    if sys.executable:
+        cand_dir = os.path.dirname(os.path.abspath(sys.executable))
+        cand_pyw = os.path.join(cand_dir, "pythonw.exe")
+        if os.path.isfile(cand_pyw):
+            pyw_path = cand_pyw
+    if not pyw_path:
+        for base_env in (os.environ.get("LOCALAPPDATA", ""), os.environ.get("ProgramFiles", "")):
+            if not base_env:
+                continue
+            for ver_dir in ("Python312", "Python313", "Python314", "Python311", "Python310"):
+                cand = os.path.join(base_env, "Programs", "Python", ver_dir, "pythonw.exe") if base_env == os.environ.get("LOCALAPPDATA", "") else os.path.join(base_env, ver_dir, "pythonw.exe")
+                if os.path.isfile(cand):
+                    pyw_path = cand
+                    break
+            if pyw_path:
+                break
+
     ps_cmd = (
         "$d = $env:SNS_DIR.TrimEnd('\\'); "
+        "$pyw = $env:SNS_PYW; "
+        "$launcher = Join-Path $d 'launcher.py'; "
         "$desk = [Environment]::GetFolderPath('Desktop'); "
         "$lnk = Join-Path $desk '미용실 멀티업로더.lnk'; "
         "if (Test-Path $lnk) { "
         "$ws = New-Object -ComObject WScript.Shell; "
         "$s = $ws.CreateShortcut($lnk); "
+        "if ($pyw -and (Test-Path $pyw) -and (Test-Path $launcher)) { "
+        "$s.TargetPath = $pyw; "
+        "$s.Arguments = '\"' + $launcher + '\"'; "
+        "} else { "
         "$s.TargetPath = Join-Path $d '1-2. 윈도우 프로그램 실행.bat'; "
+        "$s.Arguments = ''; "
+        "}; "
         "$s.WorkingDirectory = $d; "
         "$s.Description = '미용실 멀티업로더'; "
         "$ico = Join-Path $d 'assets\\salon_uploader.ico'; "
@@ -341,7 +372,8 @@ def refresh_windows_desktop_shortcut(dest_base):
     )
     try:
         env = dict(os.environ)
-        env["SNS_DIR"] = os.path.abspath(dest_base)
+        env["SNS_DIR"] = abs_base
+        env["SNS_PYW"] = pyw_path
         proc = subprocess.run(
             ["powershell", "-NoProfile", "-Command", ps_cmd],
             env=env,

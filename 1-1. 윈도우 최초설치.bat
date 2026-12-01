@@ -124,7 +124,9 @@ if errorlevel 1 goto :INSTALL_FAIL
 echo.
 echo [5/5] 바탕화면 바로가기 생성 및 폴더 정리 중...
 set "SNS_DIR=%~dp0"
-powershell -NoProfile -Command "$d = $env:SNS_DIR.TrimEnd('\'); $desk = [Environment]::GetFolderPath('Desktop'); foreach($old in @('플랜에이치 업로더.lnk','플랜에이치 마곡나루역점 업로더.lnk','헤어살롱 SNS 업로더.lnk')) { $p = Join-Path $desk $old; if (Test-Path $p) { Remove-Item -Force $p -ErrorAction SilentlyContinue } }; $ws = New-Object -ComObject WScript.Shell; $lnk = Join-Path $desk '미용실 멀티업로더.lnk'; $s = $ws.CreateShortcut($lnk); $s.TargetPath = Join-Path $d '1-2. 윈도우 프로그램 실행.bat'; $s.WorkingDirectory = $d; $s.Description = '미용실 멀티업로더'; $ico = Join-Path $d 'assets\salon_uploader.ico'; if (-not (Test-Path $ico)) { $ico = Join-Path $d 'salon_uploader.ico' }; if (Test-Path $ico) { $s.IconLocation = $ico + ',0' } else { $s.IconLocation = (Join-Path $env:SystemRoot 'System32\shell32.dll') + ',220' }; $s.Save()" >nul 2>&1
+set "PYTHONW_EXE="
+for %%I in ("%PYTHON_EXE%") do if exist "%%~dpIpythonw.exe" set "PYTHONW_EXE=%%~dpIpythonw.exe"
+powershell -NoProfile -Command "$d = $env:SNS_DIR.TrimEnd('\'); $pyw = $env:PYTHONW_EXE; $launcher = Join-Path $d 'launcher.py'; $desk = [Environment]::GetFolderPath('Desktop'); foreach($old in @('플랜에이치 업로더.lnk','플랜에이치 마곡나루역점 업로더.lnk','헤어살롱 SNS 업로더.lnk')) { $p = Join-Path $desk $old; if (Test-Path $p) { Remove-Item -Force $p -ErrorAction SilentlyContinue } }; $ws = New-Object -ComObject WScript.Shell; $lnk = Join-Path $desk '미용실 멀티업로더.lnk'; $s = $ws.CreateShortcut($lnk); if ($pyw -and (Test-Path $pyw) -and (Test-Path $launcher)) { $s.TargetPath = $pyw; $s.Arguments = '\"' + $launcher + '\"' } else { $s.TargetPath = Join-Path $d '1-2. 윈도우 프로그램 실행.bat'; $s.Arguments = '' }; $s.WorkingDirectory = $d; $s.Description = '미용실 멀티업로더'; $ico = Join-Path $d 'assets\salon_uploader.ico'; if (-not (Test-Path $ico)) { $ico = Join-Path $d 'salon_uploader.ico' }; if (Test-Path $ico) { $s.IconLocation = $ico + ',0' } else { $s.IconLocation = (Join-Path $env:SystemRoot 'System32\shell32.dll') + ',220' }; $s.Save()" >nul 2>&1
 
 echo installed > "%~dp0.installed_done"
 if not exist "%~dp0_설치완료_보관함" mkdir "%~dp0_설치완료_보관함"
@@ -137,7 +139,11 @@ echo.
 echo ================================================================
 echo  설치가 모두 완료되었습니다! 프로그램을 자동으로 실행합니다...
 echo ================================================================
-start "" "%~dp01-2. 윈도우 프로그램 실행.bat"
+if defined PYTHONW_EXE if exist "%~dp0launcher.py" (
+    start "" "%PYTHONW_EXE%" "%~dp0launcher.py"
+) else (
+    start "" "%~dp01-2. 윈도우 프로그램 실행.bat"
+)
 start /b "" cmd /c "timeout /t 2 /nobreak > nul & move /y "%~f0" "%~dp0_설치완료_보관함""
 exit /b 0
 
