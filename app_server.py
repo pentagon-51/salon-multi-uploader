@@ -3690,6 +3690,102 @@ def convert_master_content(data_text, video_name='', profile_override=None):
 # 기존 내부 호출 호환 별칭 (순수 파이썬 메인 변환 엔진 단일화)
 fallback_convert = convert_master_content
 
+_WINDOWS_RESERVED_FILENAMES = {
+    'CON', 'PRN', 'AUX', 'NUL',
+    *(f'COM{i}' for i in range(1, 10)),
+    *(f'LPT{i}' for i in range(1, 10)),
+}
+_VIDEO_EXT_RE = re.compile(r'\.(?:mp4|mov|m4v|webm|avi|mkv)$', re.IGNORECASE)
+
+
+def sanitize_filename(raw_title, ext='', max_len=90):
+    """[파일제목] 문자열을 OS 안전한 파일명으로 정제하고 원본 확장자(ext)를 유지한다."""
+    text = str(raw_title or '').strip()
+    if not text:
+        return ''
+    first_line = ''
+    for line in text.splitlines():
+        cleaned = _clean_invisible_line(line)
+        cleaned = re.sub(r'^[\-\*\u2022\d\.\)\s]+', '', cleaned).strip()
+        if cleaned:
+            first_line = cleaned
+            break
+    if not first_line:
+        return ''
+
+    stem = first_line.strip(' "\'`[]()')
+    stem = _VIDEO_EXT_RE.sub('', stem)
+    # OS 금지 문자, 제어 문자, 이모지·특수 심볼 제거
+    stem = re.sub(r'[\\/:*?"<>|]', '', stem)
+    stem = re.sub(r'[\x00-\x1f\x7f]', '', stem)
+    stem = re.sub(r'[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f\u200d]', '', stem)
+    stem = re.sub(r'\s+', ' ', stem).strip()
+    stem = re.sub(r'_{2,}', '_', stem)
+    stem = stem.strip(' ._-')
+    if max_len and len(stem) > max_len:
+        stem = stem[:max_len].rstrip(' ._-')
+
+    if not stem or not re.search(r'[0-9A-Za-z가-힣]', stem):
+        return ''
+    if stem.upper() in _WINDOWS_RESERVED_FILENAMES:
+        stem = f'{stem}_video'
+
+    clean_ext = str(ext or '').strip()
+    if clean_ext and not clean_ext.startswith('.'):
+        clean_ext = '.' + clean_ext
+    return f'{stem}{clean_ext}'
+
+
+def rename_uploaded_video_by_file_title(video_path, raw_file_title):
+    """upload/ 내 첨부 영상을 정제된 [파일제목]으로 안전하게 변경하고 STATE 경로를 즉시 갱신한다."""
+    if not video_path or not os.path.isfile(video_path):
+        return video_path, os.path.basename(video_path) if video_path else '', False, ''
+
+    orig_name = os.path.basename(video_path)
+    if orig_name.lower() == 'test_sample.mp4':
+        return video_path, orig_name, False, ''
+
+    try:
+        if os.path.abspath(os.path.dirname(video_path)) != os.path.abspath(UPLOAD_DIR):
+            return video_path, orig_name, False, ''
+    except Exception:
+        return video_path, orig_name, False, ''
+
+    orig_ext = os.path.splitext(orig_name)[1]
+    sanitized = sanitize_filename(raw_file_title, ext=orig_ext)
+    if not sanitized:
+        return video_path, orig_name, False, ''
+
+    if sanitized == orig_name or sanitized.lower() == orig_name.lower():
+        return video_path, orig_name, False, ''
+
+    stem, ext = os.path.splitext(sanitized)
+    candidate_name = sanitized
+    candidate_path = os.path.join(UPLOAD_DIR, candidate_name)
+    suffix = 2
+    while os.path.exists(candidate_path):
+        try:
+            if os.path.samefile(video_path, candidate_path):
+                return video_path, orig_name, False, ''
+        except Exception:
+            pass
+        candidate_name = f'{stem}_{suffix}{ext}'
+        candidate_path = os.path.join(UPLOAD_DIR, candidate_name)
+        suffix += 1
+
+    try:
+        os.replace(video_path, candidate_path)
+    except Exception as rename_err:
+        log(f'⚠️ [파일명 자동 변경 건너뜀] {orig_name} → {candidate_name} ({rename_err})')
+        return video_path, orig_name, False, ''
+
+    with STATE_LOCK:
+        STATE['video_name'] = candidate_name
+        STATE['video_path'] = candidate_path
+
+    log(f'📝 [파일명 자동 변경] {orig_name} → {candidate_name}')
+    return candidate_path, candidate_name, True, orig_name
+
 def upload_to_youtube(title, body='', tags=None, video_path=None, privacy='public', thumbnail_path=None):
     migrate_legacy_auth_files()
     scopes = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly']
@@ -6362,20 +6458,33 @@ class AppHandler(BaseHTTPRequestHandler):
                     state_vp = STATE.get('video_path', '')
                 vn = req.get('video_name') or state_vn
                 vp = os.path.join(UPLOAD_DIR, os.path.basename(vn)) if vn else state_vp
-                thumbs = extract_10_thumbnails(vp, count=6) if (vp and os.path.exists(vp)) else []
-                v_meta = probe_video_metadata(vp) if (vp and os.path.exists(vp)) else None
-                prev_info = ensure_browser_preview_video(vp) if (vp and os.path.exists(vp)) else {}
                 raw_data_text = str(req.get('data_text') or '')
                 used_sample_text = not bool(raw_data_text.strip())
                 effective_prof, used_demo_profile = _build_effective_demo_profile()
                 effective_text = build_demo_sample_master_text(effective_prof) if used_sample_text else raw_data_text
+
+                renamed_ok = False
+                prev_vn = ''
+                if (not used_sample_text) and vp and os.path.exists(vp):
+                    parsed_secs = parse_multi_block_sections(normalize_branch_name(effective_text))
+                    raw_file_title = parsed_secs.get('파일제목', '') or parsed_secs.get('SEO마케팅파일명', '')
+                    if raw_file_title:
+                        vp, vn, renamed_ok, prev_vn = rename_uploaded_video_by_file_title(vp, raw_file_title)
+
+                thumbs = extract_10_thumbnails(vp, count=6) if (vp and os.path.exists(vp)) else []
+                v_meta = probe_video_metadata(vp) if (vp and os.path.exists(vp)) else None
+                prev_info = ensure_browser_preview_video(vp) if (vp and os.path.exists(vp)) else {}
                 converted = convert_master_content(effective_text, vn, profile_override=effective_prof)
+                fallback_preview_url = f'/video/{quote(vn)}' if vn else ''
                 self.send_json({
                     'ok': True,
                     'data': converted,
+                    'video_name': vn,
+                    'video_renamed': renamed_ok,
+                    'prev_video_name': prev_vn,
                     'thumbnails': thumbs,
                     'video_meta': v_meta,
-                    'preview_url': prev_info.get('preview_url', ''),
+                    'preview_url': prev_info.get('preview_url', '') or fallback_preview_url,
                     'preview_transcoded': bool(prev_info.get('transcoded', False)),
                     'used_sample_text': used_sample_text,
                     'used_demo_profile': used_demo_profile,
