@@ -176,6 +176,30 @@
       filter: brightness(1.03);
     }
     .dl-btn:active { transform: translateY(0); }
+    .guide-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 410px;
+      margin-top: 10px;
+      padding: 12px 20px;
+      border-radius: 13px;
+      text-decoration: none;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .guide-btn:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
     .version-meta {
       display: none;
       margin-top: 9px;
@@ -304,6 +328,7 @@
     <a id="btnDownload" class="dl-btn" href="https://github.com/pentagon-51/salon-multi-uploader/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">
       ⬇️ 프로그램 다운로드 (Windows · Mac 공용)
     </a>
+    <a class="guide-btn" href="./guide.html">📖 설치 및 사용 설명서</a>
     <div id="versionMeta" class="version-meta"></div>
 
     <p class="privacy-note">개인정보를 수집하지 않으며, 모든 설정과 로그인 정보는 내 PC에만 안전하게 저장됩니다.</p>

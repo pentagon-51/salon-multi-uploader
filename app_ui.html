@@ -412,9 +412,10 @@
   <!-- 좌측 메인 대시보드 -->
   <div class="container">
     <div class="header">
-      <h1 class="title"><img src="/assets/favicon.png" alt="미용실 멀티업로더" class="brand-icon-img" onerror="this.onerror=null;this.src='/assets/salon_uploader.ico';"><span id="brandTitleText">미용실 멀티업로더</span><button type="button" class="brand-sub-pill" id="brandSubPill" onclick="openSetupGuide(1)" title="클릭하여 매장 기본정보·프로필(2단계) 바로 수정">초기 설정 필요</button></h1>
+      <h1 class="title"><img src="/assets/favicon.png" alt="미용실 멀티업로더" class="brand-icon-img" onerror="this.onerror=null;this.src='/assets/salon_uploader.ico';"><span id="brandTitleText">미용실 멀티업로더</span></h1>
       <div class="header-actions">
-        <button class="btn-tool btn-tool-primary" onclick="openSetupGuide()">⚙️ 매장 설정 &amp; 온보딩</button>
+        <button class="btn-tool btn-tool-primary" onclick="openSetupGuide()">⚙️ 셋팅하기</button>
+        <a href="https://pentagon-51.github.io/salon-multi-uploader/guide.html" target="_blank" rel="noopener noreferrer" class="btn-tool" style="text-decoration:none;">📖 설명서</a>
         <button class="btn-tool" id="btnCleanAll" onclick="runCleanAll()" title="로그인 세션·기록에 연결된 파일을 보호하고 임시 파일·블랙박스·미참조 완료 영상/GIF·크롬 캐시 찌꺼기를 한 번에 정리합니다">🧹 파일 정리</button>
         <button class="btn-tool" onclick="toggleHistoryPanel()">📜 지난 기록</button>
       </div>
@@ -423,7 +424,7 @@
     <!-- 새 버전 감지 시 상단 원클릭 업데이트 배너 -->
     <div class="update-banner" id="updateAvailableBanner">
       <div class="update-banner-text">
-        <span class="update-banner-title" id="updateBannerTitle">🎉 새 버전이 출시되었습니다!</span>
+        <span class="update-banner-title" id="updateBannerTitle">🎉 새 버전이 출시되었습니다.</span>
         <span class="update-banner-sub" id="updateBannerSub">로그인 정보와 매장 설정은 그대로 유지되며 프로그램 기능만 안전하게 업데이트됩니다.</span>
       </div>
       <button type="button" class="btn-update-now" id="btnApplyUpdate" onclick="runOneClickUpdate()">🚀 원클릭 업데이트</button>
@@ -432,7 +433,7 @@
     <!-- 업데이트 완료 1회성 알림 배너 (신규 설치자 미노출) -->
     <div class="update-done-banner" id="updateDoneBanner">
       <div class="update-banner-text">
-        <span class="update-done-title" id="updateDoneTitle">🎉 최신 버전으로 업데이트되었습니다!</span>
+        <span class="update-done-title" id="updateDoneTitle">🎉 최신 버전으로 업데이트되었습니다.</span>
         <span class="update-done-sub" id="updateDoneSub">변경 내용: 안정성 개선 및 최신 기능 반영</span>
       </div>
       <button type="button" class="btn-update-done-ok" onclick="dismissUpdateDoneBanner()">확인</button>
@@ -440,8 +441,8 @@
 
     <!-- 기본정보 미설정 시 안전 안내 배너 -->
     <div class="unconfigured-banner" id="unconfiguredBanner">
-      <span>⚠️ 매장 기본 정보가 아직 비어 있습니다. 실수 발행을 막기 위해 초기 설정 마법사에서 매장명과 기본 정보를 먼저 입력해 주세요.</span>
-      <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:800;" onclick="openSetupGuide(0)">📘 5분 초기 설정 시작하기</button>
+      <span>⚠️ 매장 기본 정보가 아직 비어 있습니다. 실수 발행을 막기 위해 셋팅하기에서 매장명과 기본 정보를 먼저 입력해 주세요.</span>
+      <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:800;" onclick="openSetupGuide(0)">⚙️ 셋팅하기</button>
     </div>
 
     <div class="top-workspace">
@@ -464,7 +465,6 @@
           <div class="section-title">
             <span>2. 기본 소스 입력</span>
             <span class="ai-extract-summary-right">
-              <span class="ai-extract-summary-hint">비우면 AI가 역질문</span>
               <button type="button" class="btn-ai-tip" id="btnAiMemoTips" onclick="toggleAiMemoTips(event)">💡 작성꿀팁</button>
             </span>
           </div>
@@ -499,7 +499,6 @@
               <button type="button" class="btn-ai-extract btn-ai-gemini" id="btnAiGemini" onclick="launchAiExtract('gemini')">✨ 제미나이로 뽑기</button>
               <button type="button" class="btn-ai-extract btn-ai-chatgpt" id="btnAiChatgpt" onclick="launchAiExtract('chatgpt')">💬 챗GPT로 뽑기</button>
             </div>
-            <div style="font-size: 11px; color: #6b7280; margin-top: 5px; line-height: 1.4; text-align: center;">💡 클릭 시 프롬프트 자동 복사 → 열린 새 탭에 영상 첨부 후 붙여넣기(Ctrl+V / Cmd+V)</div>
           </div>
         </div>
       </div>
@@ -531,13 +530,6 @@
             <div class="platform-box" data-platform="pin"><label class="platform-label"><input type="checkbox" id="chkPin" checked><span class="status-dot" id="dotPin" title="상태 확인 중">🔴</span><span class="platform-name">핀터</span><span class="platform-done-badge">완료</span></label><a id="linkPinterest" href="https://kr.pinterest.com/" target="_blank" class="btn-shortcut" title="플랫폼 바로 열기">↗</a></div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- 1줄 슬림 오늘 업로드 현황 바 -->
-    <div class="unified-status-bar" id="quotaBarBox">
-      <div class="quota-slim-row" id="quotaPlatformsText">
-        📊 오늘 업로드 | 유튜브 0/6 · 블로그 0/5 · 클립 0/5 · 인스타 0/3 · 틱톡 0/5 · 페북(개인) 0/3 · 페북(매장) 0/3 · 핀터 0/10
       </div>
     </div>
 
@@ -731,6 +723,13 @@
       </div>
     </div>
 
+    <!-- 접이식 오늘 업로드 일일 한도 현황 바 (기본 숨김 · 푸터 [📊 일일 한도] 클릭 시 토글) -->
+    <div class="unified-status-bar" id="quotaBarBox" style="display:none; margin-top:12px;">
+      <div class="quota-slim-row" id="quotaPlatformsText">
+        📊 오늘 업로드 | 유튜브 0/6 · 블로그 0/5 · 클립 0/5 · 인스타 0/3 · 틱톡 0/5 · 페북(개인) 0/3 · 페북(매장) 0/3 · 핀터 0/10
+      </div>
+    </div>
+
     <!-- 대시보드 하단 1줄 슬림 공식 채널·버전 푸터 -->
     <div class="official-slim-bar" id="dashboardOfficialBar"></div>
   </div>
@@ -773,7 +772,7 @@
 <div class="modal-overlay" id="setupGuideModal">
   <div class="modal-content wiz-modal-content">
     <div class="modal-header">
-      <h3 style="margin:0; font-size:16px;">⚙️ 매장 설정 &amp; 온보딩</h3>
+      <h3 style="margin:0; font-size:16px;">⚙️ 셋팅하기</h3>
       <div class="wiz-header-right">
         <span class="wiz-autosave-pill" id="wizAutosaveBadge">자동 임시 저장 대기</span>
         <button type="button" onclick="closeSetupGuide()" style="border:none; background:#e2e8f0; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700;">닫기</button>
@@ -813,39 +812,25 @@
             <button type="button" class="btn-submit" style="flex:1; font-size:13px;" onclick="loginMissingPlatforms()">🔐 안 켜진 SNS 한 번에 로그인창 띄우기</button>
           </div>
           <div class="wiz-info-callout" style="margin-top:10px; margin-bottom:0; background:#fff;">
-            • 열린 브라우저 창에서 로그인(로그인 상태 유지 체크)을 마친 뒤 <span style="color:#dc2626; font-weight:800; text-decoration:underline;">메인화면이 완벽히 뜨고</span> 창 우측 상단 <b>X</b>로 꺼주세요. 자동으로 영구 저장됩니다.<br>
-            • 💡 네이버는 <b>패스키(지문·얼굴)</b> 또는 <b>QR 로그인</b> + <b>'로그인 상태 유지'</b> 체크를 권장합니다. (보안 보호조치 예방)<br>
-            • 네이버 블로그·네이버 클립, 페이스북(개인)·페이스북(매장)은 각각 같은 계정 쿠키를 공유해 한 번에 연결됩니다.
+            • 네이버는 <b>패스키(지문·얼굴)</b> 또는 <b>QR 로그인</b> + <b>'로그인 상태 유지'</b> 체크를 권장합니다.<br>
+            • 로그인 후 <span style="color:#dc2626; font-weight:800; text-decoration:underline;">메인화면이 완전히 뜬 뒤</span> 창 우측 상단 <b>X</b>로 닫으면 영구 저장됩니다.
           </div>
         </div>
 
         <details class="wiz-yt-details" id="wizYtApiSection">
           <summary>
-            <span>🔴 유튜브 쇼츠 무료 공식 API 설정 (펼치기/접기)</span>
+            <span>🔴 유튜브 쇼츠 무료 공식 API 설정</span>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <span class="guide-badge-pill pill-no" id="ytSecretBadge">client_secret.json 미등록</span>
               <span class="guide-badge-pill pill-no" id="ytTokenBadge">youtube_token.json 미인증</span>
             </div>
           </summary>
           <div class="wiz-yt-details-body">
-            <ol class="guide-step-list" style="margin-top:0; margin-bottom:10px;">
-              <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700;">Google Cloud Console</a> 로그인 후 약관 동의 진행 (무료 체험·결제 카드 등록 불필요 · 새 프로젝트 별도 생성 없이 바로 진행 가능).</li>
-              <li>상단 중앙 검색창에 <code>YouTube Data API v3</code> 검색 후 <b>[사용]</b> 클릭.</li>
-              <li>왼쪽 메뉴 <b>API 및 서비스 → OAuth 동의 화면(Google 인증 플랫폼)</b> 이동 → 프로젝트 구성 진행 (① 앱 이름 입력·지원 이메일 선택 → ② 대상 <b>외부(External)</b> 선택 → ③ 연락처 이메일 입력 → ④ 정책 동의 후 <b>[만들기]</b>).</li>
-              <li>왼쪽 메뉴 <b>[대상]</b> → 테스트 사용자 <b>[+ Add users]</b>에 본인 Gmail 추가 후 저장 <i>(※ [앱 게시] 버튼은 누르지 않음)</i>.</li>
-              <li>왼쪽 메뉴 <b>[클라이언트]</b> → <b>[+ 클라이언트 만들기]</b> → <b>[데스크톱 앱]</b> 선택 → <b>'AI 기반 에이전트에 이 클라이언트 사용'은 체크하지 않고</b> <b>[만들기]</b> → <b>[JSON 다운로드]</b>.</li>
-              <li>다운로드한 파일명을 <code>client_secret.json</code>으로 변경해 <code>auth_data/</code> 폴더에 넣고 상단 <b>[🔄 상태 새로고침]</b> 클릭 → 아래 <b>[🔑 지금 구글 계정 인증하기]</b> 버튼으로 인증 완료.</li>
-            </ol>
-            <div class="wiz-info-callout" style="margin-bottom:10px;">
-              <b>🛟 초보자 막힘 방지 핵심 3가지</b><br>
-              1) OAuth 동의 화면에서 <b>[앱 게시]를 누르지 말고</b>, <b>[테스트 사용자]에 본인 Gmail 주소</b>를 추가하세요.<br>
-              2) 첫 유튜브 업로드 인증 시 <b>「Google에서 확인하지 않은 앱」</b> 경고가 뜨면 당황하지 말고 <b>[고급] ➔ [안전하지 않은 페이지로 이동]</b>을 클릭하세요.<br>
-              3) 다운로드한 JSON 파일 이름을 <code>client_secret.json</code>으로 바꿔 <code>auth_data/client_secret.json</code>에 넣으세요. (하루 최대 6건 무료 · 초과 시 과금 없음)
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <a href="https://pentagon-51.github.io/salon-multi-uploader/guide.html#setup-yt" target="_blank" rel="noopener noreferrer" class="btn-tool" style="text-decoration:none; background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700;">📖 유튜브 API 설정 방법 ↗</a>
               <button type="button" class="btn-tool" id="btnYtOAuthConnect" onclick="startYoutubeOAuthConnect(this)" disabled style="padding:8px 14px; font-size:12.5px; font-weight:700; border-radius:7px; background:#f3f4f6; color:#9ca3af; border:1px solid #e5e7eb; cursor:not-allowed; opacity:0.85;">🔑 지금 구글 계정 인증하기</button>
-              <span id="ytOAuthConnectHint" style="font-size:11.5px; color:#6b7280;">먼저 auth_data/client_secret.json 파일을 넣고 [🔄 상태 새로고침]을 눌러주세요.</span>
             </div>
+            <span id="ytOAuthConnectHint" style="font-size:11.5px; color:#6b7280;">먼저 auth_data/client_secret.json 파일을 넣고 [🔄 상태 새로고침]을 눌러주세요.</span>
           </div>
         </details>
       </div>
@@ -881,11 +866,11 @@
             <div class="wiz-inline-btn-row">
               <div class="prefix-input-wrap" style="flex:1;">
                 <span class="prefix-addon">https://link.inpock.co.kr/</span>
-                <input type="text" id="wizBookingUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', false)" onblur="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)" onchange="smartExtractBookingUrlInput('wizBookingUrl', 'wizStep2InpockUrl', true)">
+                <input type="text" id="wizBookingUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="smartExtractBookingUrlInput('wizBookingUrl', '', false)" onblur="smartExtractBookingUrlInput('wizBookingUrl', '', true)" onchange="smartExtractBookingUrlInput('wizBookingUrl', '', true)">
               </div>
-              <button type="button" class="btn-tool" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:800; white-space:nowrap;" onclick="openInpockGuideModal()">🔗 인포크링크 만들기 가이드</button>
+              <a href="https://pentagon-51.github.io/salon-multi-uploader/guide.html#setup-inpock" target="_blank" rel="noopener noreferrer" class="btn-tool" style="text-decoration:none; background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:800; white-space:nowrap;">📖 가이드 ↗</a>
             </div>
-            <span class="profile-hint">네이버 예약·카톡 상담·가격표를 한 번에 묶어두는 통합 링크입니다. (블로그·핀터레스트·유튜브에 자동 삽입)</span>
+            <span class="profile-hint">예약·상담·가격표 통합 링크 (블로그·핀터레스트·유튜브에 자동 삽입)</span>
           </div>
 
           <div class="profile-grid" style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 12px;">
@@ -999,7 +984,7 @@
                 <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;" onclick="copyWizardMasterPrompt('wizMasterPromptBox')">📋 프롬프트 복사</button>
               </div>
               <div class="wiz-desc-text" style="margin-bottom:8px;">
-                내 매장명·지역 키워드·디자이너·주력 시술이 자동 반영되어 있습니다. ChatGPT(GPTs/프로젝트) 또는 Gemini(Gem)에 한 번만 저장해 두고 매일 시술 원고를 뽑아 쓰세요.
+                내 매장 정보가 자동 반영된 표준 프롬프트입니다. 복사해 Gemini 또는 ChatGPT에 저장해 두고 사용하세요.
               </div>
               <pre class="wiz-copy-pre" id="wizMasterPromptBox" style="max-height:240px;"></pre>
             </div>
@@ -1010,11 +995,10 @@
             <div class="wiz-substep-card">
               <div class="wiz-substep-head">
                 <span class="wiz-substep-title"><span class="wiz-substep-badge">1단계</span> 내 스타일 추출 요청 프롬프트 복사</span>
-                <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;" onclick="copyStyleExtractPrompt()">📋 내 스타일 추출 요청 프롬프트 복사</button>
+                <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;" onclick="copyStyleExtractPrompt()">📋 추출 프롬프트 복사</button>
               </div>
               <div class="wiz-desc-text">
-                위 버튼을 복사해 ChatGPT/Gemini에 붙여넣고, 그 아래에 <b>평소 쓰던 내 인스타 글(1~3개)이나 기존 프롬프트</b>를 함께 보내세요.<br>
-                과거 시술 내용이나 업로더 규격과 충돌하는 지시는 자동으로 걸러내고, <b>순수 말투·이모지·줄바꿈·영문 병기·하단 서명/DM 형식</b>만 짧은 '스타일 가이드'로 뽑아줍니다.
+                복사해 AI에 붙여넣고, 아래에 평소 쓰던 내 인스타 글(1~3개)이나 기존 프롬프트를 함께 보내 말투·형식만 추출하세요.
               </div>
               <details style="margin-top:7px;">
                 <summary style="font-size:12px; font-weight:600; color:#2563eb; cursor:pointer;">추출 요청 프롬프트 원문 미리보기 ▼</summary>
@@ -1025,18 +1009,18 @@
             <div class="wiz-substep-card">
               <div class="wiz-substep-head">
                 <span class="wiz-substep-title"><span class="wiz-substep-badge">2단계</span> 받아온 '스타일 가이드' 붙여넣기</span>
-                <span style="font-size:11.5px; color:#6b7280; font-weight:600;">자동 임시 저장 · 매장 정보 수정 시에도 유지</span>
+                <span style="font-size:11.5px; color:#6b7280; font-weight:600;">자동 임시 저장</span>
               </div>
-              <textarea id="wizCustomStyleGuide" rows="5" placeholder="ChatGPT/Gemini가 요약해 준 '스타일 가이드'를 그대로 붙여넣으세요.&#10;예)&#10;- 말투: 친근하고 담백한 해요체, 짧은 호흡의 문장&#10;- 이모지: ✨🖤✂️📍 중심으로 포인트만 절제 사용&#10;- 영문 병기: 본문 하단에 1~2줄 영문 스타일 요약 추가&#10;- 하단 서명: ✂️ 김민수 실장 @my_salon / 📍 라벨르헤어 강남점 / 📩 예약 문의는 DM 주세요" oninput="onCustomStyleGuideInput()" style="width:100%; font-size:12.5px; line-height:1.55; padding:8px 10px; border:1px solid #d1d5db; border-radius:7px; resize:vertical;"></textarea>
+              <textarea id="wizCustomStyleGuide" rows="5" placeholder="AI가 요약해 준 '스타일 가이드'를 붙여넣으세요." oninput="onCustomStyleGuideInput()" style="width:100%; font-size:12.5px; line-height:1.55; padding:8px 10px; border:1px solid #d1d5db; border-radius:7px; resize:vertical;"></textarea>
             </div>
 
             <div class="wiz-substep-card">
               <div class="wiz-substep-head">
-                <span class="wiz-substep-title"><span class="wiz-substep-badge">3단계</span> 내 스타일 적용 최종 마스터 프롬프트 (실시간 자동 조립)</span>
+                <span class="wiz-substep-title"><span class="wiz-substep-badge">3단계</span> 내 스타일 적용 최종 마스터 프롬프트</span>
                 <button type="button" class="btn-tool" style="background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;" onclick="copyWizardMasterPrompt('wizCustomMasterPromptBox')">📋 최종 프롬프트 복사</button>
               </div>
               <div class="wiz-desc-text" style="margin-bottom:7px;">
-                업로더 필수 규격(선 질문 3가지 · 6개 구분자 · 정예 해시태그 5개 · 블로그 4단계/<code>[미디어 자료1~4]</code> · 단일 코드박스 출력)을 <b>1순위 절대 규칙</b>으로 고정하고, <b>[숏폼 전용 본문]은 내 스타일 100% 반영 / [블로그 전용 본문]은 말투의 결만 유지</b>하도록 안전하게 조립됩니다.
+                업로더 필수 규격을 유지하면서 내 스타일이 자동 반영된 최종 프롬프트입니다.
               </div>
               <pre class="wiz-copy-pre" id="wizCustomMasterPromptBox" style="max-height:240px;"></pre>
             </div>
@@ -1054,77 +1038,10 @@
   </div>
 </div>
 
-<!-- 인포크링크 만들기 가이드 보조 팝업 모달 (2단계에서 바로 호출) -->
-<div class="modal-overlay" id="inpockGuideModal" style="z-index: 10050;">
-  <div class="modal-content inpock-modal-content">
-    <div class="modal-header">
-      <h3>🔗 나만의 통합 예약 링크 (인포크링크) 만들기 가이드</h3>
-      <button type="button" class="btn-tool" onclick="closeInpockGuideModal()">닫기</button>
-    </div>
-    <div class="modal-body">
-      <div class="wiz-section-box" style="margin-bottom:0;">
-        <div class="wiz-section-title">
-          <span>3분 만에 인포크링크 만들고 바로 연결하기</span>
-          <a href="https://link.inpock.co.kr/" target="_blank" class="btn-tool" style="text-decoration:none; background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700;">🌐 인포크링크 바로가기 ↗</a>
-        </div>
-        <div class="wiz-desc-text">
-          인스타·유튜브·틱톡·블로그 곳곳에 흩어진 예약 링크를 <b>딱 1개의 통합 페이지</b>로 묶어두면 예약 전환율이 훨씬 올라갑니다.
-        </div>
-        <div class="wiz-info-callout">
-          💡 <b>영업시간·정기 휴무일 관리 팁:</b> 블로그/SNS 글마다 적지 마시고 <b>인포크링크 상단 소개에 직접 입력</b>해 두시면 추후 변경 시 한 곳만 고치면 되어 가장 깔끔합니다.
-        </div>
-        <ol class="guide-step-list">
-          <li><b>가입 및 영문 주소(핸들) 만들기:</b> 인포크링크 가입 후 기억하기 쉬운 영문 주소로 설정하세요. <span style="color:#6b7280;">(팁: <code>매장영문_디자이너</code> 또는 <code>지역_이름</code> 형태 추천)</span></li>
-          <li><b>프로필 상단 소개 복붙:</b> 아래 자동 생성 문구를 복사해 인포크링크 소개에 붙여넣고, 필요시 영업시간·휴무일을 직접 덧붙이세요.</li>
-          <li><b>필수 버튼 4종 구성 추천:</b>
-            <div id="wizInpockButtonHints" style="margin-top:5px; font-size:12.5px; color:#4b5563; line-height:1.65;"></div>
-          </li>
-          <li><b>완성된 내 인포크링크 복사</b> 후 아래 입력칸에 붙여넣으면 2단계 기본정보와 모든 미리보기에 즉시 반영됩니다!</li>
-        </ol>
-
-        <div class="wiz-copy-card" style="margin-top:8px;">
-          <div class="wiz-copy-head">
-            <span>📋 인포크링크 프로필 상단 소개 템플릿 (매장명·위치·주차 자동 반영)</span>
-            <button type="button" class="btn-tool" onclick="copyTextById('wizInpockBioBox')">📋 복사</button>
-          </div>
-          <pre class="wiz-copy-pre" id="wizInpockBioBox"></pre>
-        </div>
-
-        <div style="margin-top:10px; padding:12px; background:#fff; border:1px solid #bfdbfe; border-radius:8px;">
-          <span class="field-label" style="color:#2563eb; font-weight:700;">✅ 완성된 내 인포크링크 붙여넣기 (2단계 대표 통합 링크와 실시간 동기화)</span>
-          <div class="prefix-input-wrap">
-            <span class="prefix-addon">https://link.inpock.co.kr/</span>
-            <input type="text" id="wizStep2InpockUrl" placeholder="내아이디 (전체 주소 붙여넣기 시 자동 추출)" oninput="syncInpockUrlFromStep2(this.value, false)" onblur="syncInpockUrlFromStep2(this.value, true)" onchange="syncInpockUrlFromStep2(this.value, true)">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="wiz-footer" style="justify-content:flex-end;">
-      <button type="button" class="btn-submit" style="width:auto; padding:8px 18px; font-size:13px;" onclick="closeInpockGuideModal()">✅ 링크 적용하고 닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 플랫폼별 초기 세팅 가이드 모달 팝업 (3단계 체크리스트 [가이드] 클릭 시 오픈) -->
-<div class="modal-overlay" id="platformGuideModal" style="z-index: 10060;" onclick="if(event.target===this) closePlatformGuideModal()">
-  <div class="modal-content platform-guide-modal-content" role="dialog" aria-modal="true" aria-labelledby="platformGuideModalTitle">
-    <div class="modal-header">
-      <h3 id="platformGuideModalTitle">초기 세팅 가이드</h3>
-      <button type="button" class="btn-modal-close-x" onclick="closePlatformGuideModal()" aria-label="닫기" title="닫기 (ESC)">✕</button>
-    </div>
-    <div class="modal-body">
-      <ol class="platform-guide-steps" id="platformGuideSteps"></ol>
-    </div>
-    <div class="platform-guide-footer">
-      <a id="platformGuideGoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-submit platform-guide-go-btn">바로 이동하기 ↗</a>
-      <a id="platformGuideHelpLink" href="#" target="_blank" rel="noopener noreferrer" class="platform-guide-help-link">메뉴가 다르다면? 공식 고객센터 확인 ↗</a>
-    </div>
-  </div>
-</div>
-
 <div class="app-toast" id="appToast"></div>
 
 <script>
+const GUIDE_BASE_URL = 'https://pentagon-51.github.io/salon-multi-uploader/guide.html';
 let currentVideoName = "";
 let currentVideoObjectUrl = "";
 let currentPreviewVideoUrl = "";
@@ -1641,14 +1558,7 @@ function renderNaverCategorySelect(preferredVal) {
 function updateProfileHeaderBar() {
   const salon = (currentProfile.salon_name || '').trim();
   const titleEl = document.getElementById('brandTitleText');
-  const subEl = document.getElementById('brandSubPill');
   if (titleEl) titleEl.innerText = '미용실 멀티업로더';
-  if (subEl) {
-    subEl.innerText = salon || '초기 설정 필요';
-    subEl.title = salon
-      ? `${salon} · 클릭하여 매장 기본정보(2단계) 바로 수정`
-      : '클릭하여 매장 기본정보(2단계) 입력';
-  }
   document.title = salon ? `미용실 멀티업로더 · ${salon}` : '미용실 멀티업로더';
 
   const banner = document.getElementById('unconfiguredBanner');
@@ -1811,8 +1721,6 @@ function applyProfileToUI(data) {
     if (el) el.value = val || '';
   });
   updateRegionHint('wizRegionKeyword', 'wizRegionHint');
-  const s2Inpock = document.getElementById('wizStep2InpockUrl');
-  if (s2Inpock) s2Inpock.value = extractInpockDisplayValue(prof.booking_url);
 
   // 카드 장소/링크/보드 실시간 동기화 (매장명을 스마트플레이스 검색어로 통합 사용)
   const placeVal = (prof.salon_name || prof.place_search_keyword || '').trim();
@@ -1968,46 +1876,7 @@ function setWizardPlatformPreset() {
   debouncedSaveWizardDraft();
 }
 
-function openInpockGuideModal() {
-  const modal = document.getElementById('inpockGuideModal');
-  if (!modal) return;
-  const curUrl = document.getElementById('wizBookingUrl')?.value || currentProfile.booking_url || '';
-  const s2 = document.getElementById('wizStep2InpockUrl');
-  if (s2) s2.value = extractInpockDisplayValue(curUrl);
-  updateWizardLivePreviews();
-  modal.style.display = 'flex';
-}
-
-function closeInpockGuideModal() {
-  const modal = document.getElementById('inpockGuideModal');
-  if (modal) modal.style.display = 'none';
-  if (document.getElementById('setupGuideModal')?.style.display === 'flex') {
-    saveWizardDraftNow(false);
-  }
-}
-
-function syncInpockUrlFromStep2(val, forceNormalize = false) {
-  const raw = String(val || '');
-  const hasInpockPrefix = /(?:https?:\/\/)?(?:www\.)?link\.inpock\.co\.kr\//i.test(raw);
-  const disp = (hasInpockPrefix || forceNormalize) ? extractInpockDisplayValue(raw) : raw.trim();
-  const s2 = document.getElementById('wizStep2InpockUrl');
-  if (s2 && (hasInpockPrefix || forceNormalize) && s2.value !== disp) {
-    s2.value = disp;
-  }
-  const w1 = document.getElementById('wizBookingUrl');
-  if (w1) w1.value = disp;
-  updateWizardLivePreviews();
-  if (document.getElementById('setupGuideModal')?.style.display === 'flex') {
-    debouncedSaveWizardDraft();
-  }
-}
-
 function onWizardFieldInput() {
-  const wBook = document.getElementById('wizBookingUrl');
-  const s2 = document.getElementById('wizStep2InpockUrl');
-  if (wBook && s2 && document.activeElement !== s2) {
-    s2.value = wBook.value || '';
-  }
   updateWizardLivePreviews();
   debouncedSaveWizardDraft();
 }
@@ -2281,25 +2150,6 @@ function buildCustomMasterPromptText(v, customStyleGuide, videoType = 'after_onl
 function updateWizardLivePreviews() {
   const v = getLiveWizardValues();
 
-  // 인포크링크 가이드 팝업 소개 & 버튼 구성 추천
-  const inpockBio = document.getElementById('wizInpockBioBox');
-  if (inpockBio) {
-    const iLines = [`${v.salon}${v.designer ? ' | ' + v.designer : ''}`];
-    if (v.locationGuide) iLines.push(`📍 ${v.locationGuide}`);
-    else if (v.address) iLines.push(`📍 ${v.address}`);
-    if (v.parking) iLines.push(`🅿️ ${v.parking}`);
-    inpockBio.innerText = iLines.join('\n');
-  }
-  const btnHints = document.getElementById('wizInpockButtonHints');
-  if (btnHints) {
-    btnHints.innerHTML = [
-      `① <b>네이버 예약</b> — 매장 네이버 플레이스 예약 URL 연결`,
-      `② <b>1:1 오픈채팅 · 시술 가격표</b> — 카카오톡 오픈채팅방 또는 가격 안내 링크`,
-      `③ <b>주차 · 오시는 길 안내</b> — 2단계에서 작성할 네이버 블로그 '오시는 길' 고정글 링크`,
-      `④ <b>하단 SNS 아이콘</b> — 인스타·유튜브·블로그·틱톡 등 사용 중인 채널 아이콘 연결`
-    ].join('<br>');
-  }
-
   // 2단계 하단: 선택한 플랫폼별 프로필·게시판·오시는 길 실시간 연동
   renderWizardStep2(v);
 
@@ -2395,7 +2245,7 @@ function renderWizardStep2(v) {
     const buildPrepRow = ({ key, labelHtml, hintText, hasGuide, shortcutUrl, shortcutLabel }) => {
       const hintHtml = hintText ? `<div class="wiz-check-hint">${escapeHtml(hintText)}</div>` : '';
       const guideHtml = hasGuide
-        ? `<button type="button" class="btn-guide-sub" onclick="openPlatformGuideModal('${key}')" title="초기 세팅 가이드 보기">가이드</button>`
+        ? `<a href="${GUIDE_BASE_URL}#setup-sns" target="_blank" rel="noopener noreferrer" class="btn-guide-sub" style="text-decoration:none;" title="웹 설명서에서 설정 방법 보기">가이드 ↗</a>`
         : '';
       return `<div class="wiz-check-item"><div class="wiz-check-main"><label><input type="checkbox" ${prepCk(key)} onchange="toggleOnboardingCheck('prep_${key}', this.checked)"> ${labelHtml}</label>${hintHtml}</div><div class="wiz-check-actions">${guideHtml}<a href="${shortcutUrl}" target="_blank" rel="noopener noreferrer" class="btn-shortcut">${shortcutLabel}</a></div></div>`;
     };
@@ -2477,102 +2327,6 @@ function renderWizardStep2(v) {
   const dirMapEl = document.getElementById('wizDirectionsMapChecked');
   if (dirMapEl) dirMapEl.checked = Boolean(onboardingChecks['directions_map']);
 }
-
-const PLATFORM_SETUP_GUIDES = {
-  ig: {
-    name: '인스타그램',
-    steps: [
-      '인스타그램 앱(또는 웹) 로그인 후 [프로필 편집] 또는 [설정 및 활동]으로 이동합니다.',
-      "[계정 유형 및 도구] → [프로페셔널 계정으로 전환]에서 '비즈니스' 또는 '크리에이터'로 전환을 완료합니다.",
-      '[프로필 편집] → [링크] → [외부 링크 추가]에서 인포크링크(또는 예약 링크)를 입력하고 저장합니다.'
-    ],
-    getShortcutUrl: () => 'https://www.instagram.com/accounts/edit/',
-    helpUrl: 'https://help.instagram.com/'
-  },
-  clip: {
-    name: '네이버 클립',
-    steps: [
-      '하단 [바로 이동하기 ↗] 버튼을 눌러 네이버 클립 스튜디오(크리에이터 센터)로 접속합니다.',
-      '업로드를 진행할 네이버 계정으로 로그인합니다.',
-      "최초 접속 시 나타나는 '클립 크리에이터 이용 약관'에 동의하고 시작하기를 완료합니다. (최초 1회만 완료하면 이후 자동 업로드 가능)"
-    ],
-    getShortcutUrl: () => 'https://clipcreators.naver.com/web',
-    helpUrl: 'https://help.naver.com/'
-  },
-  pin: {
-    name: '핀터레스트',
-    steps: [
-      '하단 [바로 이동하기 ↗] 버튼으로 이동해 로그인한 뒤, 프로필 화면에서 [+] → [보드]를 눌러 설정해 둔 보드명으로 새 보드를 생성합니다.',
-      '내 프로필 페이지로 이동하여 브라우저 상단 주소창을 확인합니다.',
-      "주소창의 <code>pinterest.com/아이디</code> 형태에서 뒷부분의 '아이디'를 확인해 멀티업로더 설정에 입력합니다."
-    ],
-    getShortcutUrl: v => (v && v.pinId ? `https://kr.pinterest.com/${encodeURIComponent(v.pinId)}/` : 'https://kr.pinterest.com/'),
-    helpUrl: 'https://help.pinterest.com/ko'
-  },
-  tt: {
-    name: '틱톡',
-    steps: [
-      '하단 [바로 이동하기 ↗] 버튼으로 틱톡 스튜디오 웹에 접속해 틱톡 계정으로 로그인합니다.',
-      '<b>웹사이트 링크 등록 안내:</b> 팔로워 1,000명 미만 개인 계정은 웹사이트 링크 칸이 막혀 있으므로, <b>[비즈니스 계정 전환 + 사업자 인증]</b>으로 웹사이트 칸을 열거나 개인 계정 유지 시 <b>[프로필 편집 → 소셜 → 인스타그램 계정 연결]</b>로 예약 동선을 연결하세요.',
-      '틱톡 스튜디오 웹에서 업로드 화면이 정상적으로 열리면 초기 세팅이 완료됩니다.'
-    ],
-    getShortcutUrl: () => 'https://www.tiktok.com/tiktokstudio',
-    helpUrl: 'https://support.tiktok.com/ko'
-  },
-  fb: {
-    name: '페이스북(개인)',
-    steps: [
-      '하단 [바로 이동하기 ↗] 버튼으로 페이스북에 접속해 릴스를 게시할 계정으로 로그인하고, 페이스북 메인 피드 화면을 확인한 뒤 창을 닫아 주세요.',
-      '프로필 설정에서 릴스 기본 공개 범위가 [전체 공개]로 되어 있는지 확인하고, <b>[프로필 → 정보 → 연락처 및 기본 정보 → 웹사이트 추가]</b>(또는 프로필 편집 링크 칸)에 인포크링크를 1회 등록합니다.',
-      '페이스북 개인·매장 페이지는 동일한 페이스북 계정 쿠키를 공유하므로 한 번만 로그인하면 둘 다 연동됩니다.'
-    ],
-    getShortcutUrl: () => 'https://www.facebook.com/',
-    helpUrl: 'https://www.facebook.com/help'
-  },
-  fb_page: {
-    name: '페이스북(매장)',
-    steps: [
-      '하단 [바로 이동하기 ↗] 버튼으로 메타 비즈니스 스위트(business.facebook.com)에 접속합니다.',
-      '좌측 상단 페이지 목록에 2단계에서 입력한 매장명과 동일한 페이스북 매장 페이지가 표시되는지 확인합니다.',
-      '<b>매장 링크 등록:</b> 매장 페이지의 <b>[정보 → 연락처 및 기본 정보 → 웹사이트 추가]</b>(또는 페이지 행동 유도 버튼)에 인포크링크/예약 링크를 1회 등록해 두세요.'
-    ],
-    getShortcutUrl: () => 'https://business.facebook.com/',
-    helpUrl: 'https://www.facebook.com/business/help'
-  }
-};
-
-function openPlatformGuideModal(platformKey) {
-  const guide = PLATFORM_SETUP_GUIDES[platformKey];
-  const modal = document.getElementById('platformGuideModal');
-  if (!guide || !modal) return;
-  const v = getLiveWizardValues();
-  const titleEl = document.getElementById('platformGuideModalTitle');
-  const stepsEl = document.getElementById('platformGuideSteps');
-  const goBtn = document.getElementById('platformGuideGoBtn');
-  const helpLink = document.getElementById('platformGuideHelpLink');
-
-  if (titleEl) titleEl.innerText = `${guide.name} 초기 세팅 가이드`;
-  if (stepsEl) {
-    stepsEl.innerHTML = guide.steps.map(stepHtml => `<li>${stepHtml}</li>`).join('');
-  }
-  if (goBtn) goBtn.href = guide.getShortcutUrl(v);
-  if (helpLink) helpLink.href = guide.helpUrl;
-  modal.style.display = 'flex';
-}
-
-function closePlatformGuideModal() {
-  const modal = document.getElementById('platformGuideModal');
-  if (modal) modal.style.display = 'none';
-}
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    const pgModal = document.getElementById('platformGuideModal');
-    if (pgModal && pgModal.style.display === 'flex') {
-      closePlatformGuideModal();
-    }
-  }
-});
 
 function setAutosaveBadge(text, isSaving) {
   const el = document.getElementById('wizAutosaveBadge');
@@ -4425,6 +4179,12 @@ function buildMainZipUrlFromRepo(repoUrl) {
   return fallback;
 }
 
+function toggleQuotaBar() {
+  const box = document.getElementById('quotaBarBox');
+  if (!box) return;
+  box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+}
+
 function renderOfficialSlimBar(targetId, info) {
   const el = document.getElementById(targetId);
   if (!el) return;
@@ -4445,8 +4205,11 @@ function renderOfficialSlimBar(targetId, info) {
   const igTargetAttr = (igUrl && igUrl !== '#') ? ' target="_blank" rel="noopener noreferrer"' : '';
   const igIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
   const authorLink = `<a href="${safeIgUrl}"${igTargetAttr} onclick="return handleOfficialLinkClick(event, '${safeIgUrl}', 'hair_auto_lab')">${igIconSvg}hair_auto_lab</a>`;
-  const redownloadLink = `<a href="${escapeHtml(mainZipUrl)}" target="_blank" rel="noopener noreferrer" title="최신 통합 배포판 ZIP 바로 내려받기">[⬇️ 최신판 다시받기]</a>`;
-  el.innerHTML = `<span class="official-ver-tag" role="button" tabindex="0" onclick="checkForUpdates(true)" title="클릭하여 최신 버전 수동 확인">v${escapeHtml(ver)}</span> | 제작: ${authorLink} · ${makeLink(chatUrl, '💬 질문·소통방')} · ${redownloadLink}`;
+  const quotaToggle = targetId === 'dashboardOfficialBar'
+    ? ` · <a href="#" onclick="event.preventDefault(); toggleQuotaBar();" title="오늘 플랫폼별 업로드 현황 펼치기/접기">[📊 일일 한도]</a>`
+    : '';
+  const redownloadLink = `<a href="${escapeHtml(mainZipUrl)}" target="_blank" rel="noopener noreferrer" title="최신 통합 설치 파일 ZIP 바로 내려받기">[⬇️ 설치 파일]</a>`;
+  el.innerHTML = `<span class="official-ver-tag" role="button" tabindex="0" onclick="checkForUpdates(true)" title="클릭하여 최신 버전 수동 확인">v${escapeHtml(ver)}</span> | 제작: ${authorLink}${quotaToggle} · ${makeLink(chatUrl, '💬 질문·소통방')} · ${redownloadLink}`;
 }
 
 function loadReleaseInfo() {
