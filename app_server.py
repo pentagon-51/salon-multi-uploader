@@ -347,9 +347,9 @@ def validate_youtube_oauth_token(attempt_refresh=False):
 
 
 def worker_youtube_auth():
-    """온보딩 1단계 [🔑 지금 구글 계정 인증하기] 전용 워커:
+    """기본 세팅 1단계 [🔑 지금 구글 계정 인증하기] 전용 워커:
     auth_data/client_secret.json으로 로컬 브라우저 OAuth 인증(120초 타임아웃)을 실행해
-    auth_data/youtube_token.json을 저장하고, 종료 시 대시보드·온보딩 신호등을 즉시 갱신."""
+    auth_data/youtube_token.json을 저장하고, 종료 시 대시보드·기본 세팅 신호등을 즉시 갱신."""
     global ACTIVE_WORKER_THREAD
     with STATE_LOCK:
         STATE['busy'] = True
@@ -3327,7 +3327,7 @@ def _build_effective_demo_profile(prof=None):
 
 
 def build_demo_sample_master_text(profile=None):
-    """온보딩 2단계 예시(또는 현재 프로필)를 반영한 풍성한 시술 마스터 샘플 원고 조립."""
+    """기본 세팅 2단계 예시(또는 현재 프로필)를 반영한 풍성한 시술 마스터 샘플 원고 조립."""
     eff_prof, _ = _build_effective_demo_profile(profile)
     salon_name = str(eff_prof.get('salon_name') or DEMO_FALLBACK_PROFILE['salon_name']).strip()
     designer_name = str(eff_prof.get('designer_name') or DEMO_FALLBACK_PROFILE['designer_name']).strip()

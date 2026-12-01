@@ -424,7 +424,7 @@
 <div class="toast" id="copyToast">✅ 명령어가 클립보드에 복사되었습니다!</div>
 
 <script>
-const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.27","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
+const DEFAULT_RELEASE_META = /*RELEASE_META_START*/{"version":"1.0.28","updated_at":"2026.12.01","author":"@hair_auto_lab","notion_url":"#","youtube_url":"#","chat_url":"https://open.kakao.com/o/gixPiVXi","instagram_url":"https://www.instagram.com/hair_auto_lab/"}/*RELEASE_META_END*/;
 
 let toastTimer = null;
 function showToast(msg) {
@@ -453,6 +453,8 @@ function renderGuideOfficialBar(info) {
   const footer = document.getElementById('guideOfficialFooter');
   if (!footer) return;
   const ver = (info && info.version ? String(info.version) : '1.0.0').replace(/^v/i, '');
+  const dotDate = info && info.updated_at ? String(info.updated_at).trim().replace(/-/g, '.') : '';
+  const verText = dotDate ? `v${ver} (${dotDate})` : `v${ver}`;
   const rawChatUrl = info && info.chat_url ? String(info.chat_url).trim() : '';
   const chatUrl = (rawChatUrl && rawChatUrl !== '#') ? rawChatUrl : 'https://open.kakao.com/o/gixPiVXi';
   const igUrl = (info && info.instagram_url ? String(info.instagram_url).trim() : '') || 'https://www.instagram.com/hair_auto_lab/';
@@ -468,7 +470,7 @@ function renderGuideOfficialBar(info) {
   const igIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
   const authorLink = `<a href="${safeIgUrl}"${igTargetAttr} onclick="return handleGuideOfficialLink(event, '${safeIgUrl}', 'hair_auto_lab')">${igIconSvg}hair_auto_lab</a>`;
   footer.innerHTML =
-    `<div><b>v${escapeHtmlGuide(ver)}</b> | 제작: ${authorLink} · ${makeLink(chatUrl, '💬 질문·소통방')}</div>` +
+    `<div><b>${escapeHtmlGuide(verText)}</b> | 제작: ${authorLink} · ${makeLink(chatUrl, '💬 질문·소통방')}</div>` +
     `<div style="margin-top:4px; font-size:11px; color:#64748b;">모든 매장·로그인 정보는 내 PC에만 안전하게 보관됩니다 · 자세한 이용 조건은 LICENSE.txt 참고</div>`;
 }
 

@@ -392,7 +392,7 @@
     <!-- 탭 1: 1. 기본 세팅 -->
     <section class="tab-pane active" id="paneSetup" aria-labelledby="tabBtnSetup">
       <div class="intro-note" id="setup">
-        이 페이지를 화면 왼쪽에 띄워두고 오른쪽에서 프로그램을 실행하며 순서대로 따라 하시면 됩니다. 아래 순서는 프로그램의 <b>[⚙️ 매장 설정 &amp; 온보딩]</b> 1~3단계와 동일합니다.
+        이 페이지를 화면 왼쪽에 띄워두고 오른쪽에서 프로그램을 실행하며 순서대로 따라 하시면 됩니다. 아래 순서는 프로그램의 <b>[⚙️ 기본 세팅]</b> 1~3단계와 동일합니다.
       </div>
 
       <!-- 1) 설치 및 실행 -->
@@ -403,14 +403,12 @@
             <h2>설치 및 실행</h2>
           </div>
         </div>
-        <div class="callout warn" style="margin-top:0; margin-bottom:12px;">
-          <strong>ZIP 압축 풀기 필수:</strong> 내려받은 ZIP 파일을 먼저 바탕화면 등 편한 폴더에 완전히 압축 해제한 뒤 실행해 주세요. 압축 파일 내부에서 바로 열면 설치가 진행되지 않습니다.
-        </div>
         <div class="os-list">
           <div class="os-item">
             <h3>Windows (윈도우 PC)</h3>
             <ul>
-              <li>압축을 푼 폴더의 <span class="file-chip">1-1. 윈도우 최초설치.bat</span>을 더블클릭합니다. (최초 1회 · 2~5분 소요)</li>
+              <li>다운받은 ZIP 파일에 <b>마우스 오른쪽 버튼 → [압축 풀기]</b>를 눌러 폴더를 엽니다.</li>
+              <li>압축이 풀린 폴더 안의 <span class="file-chip">1-1. 윈도우 최초설치.bat</span>을 더블클릭합니다. (최초 1회 · 2~5분 소요)</li>
               <li>설치가 끝나면 바탕화면에 <b>「미용실 멀티업로더」</b> 아이콘이 자동 생성되며 프로그램이 열립니다.</li>
               <li>다음부터는 바탕화면 아이콘만 더블클릭하면 바로 실행됩니다. (아이콘이 안 보일 때만 <span class="file-chip">1-2. 윈도우 프로그램 실행.bat</span> 사용)</li>
             </ul>
@@ -418,7 +416,8 @@
           <div class="os-item">
             <h3>Mac (맥북 · 아이맥)</h3>
             <ul>
-              <li>압축을 푼 폴더의 <span class="file-chip">2-1. 맥북 최초설치.command</span>를 실행합니다. 보안 경고가 뜨면 파일에 <b>우클릭 → 열기 → 열기</b>를 선택합니다.</li>
+              <li>다운받은 ZIP 파일을 <b>더블클릭</b>해 압축을 풀고 폴더를 엽니다.</li>
+              <li>폴더 안의 <span class="file-chip">2-1. 맥북 최초설치.command</span>를 실행합니다. 보안 경고가 뜨면 파일에 <b>우클릭 → 열기 → 열기</b>를 선택합니다.</li>
               <li>설치 완료 후에는 <span class="file-chip">2-2. 맥북 프로그램 실행.command</span>를 더블클릭해 실행합니다.</li>
             </ul>
           </div>
@@ -436,17 +435,18 @@
         </details>
       </article>
 
-      <!-- 2) 플랫폼 선택 및 로그인 -->
+      <!-- 2) [⚙️ 기본 세팅] 열기 및 로그인 -->
       <article class="guide-card" id="setup-login">
         <div class="card-head">
           <div class="card-title-wrap">
             <span class="step-badge">2</span>
-            <h2>플랫폼 선택 및 로그인</h2>
+            <h2>[⚙️ 기본 세팅] 열기 및 로그인</h2>
           </div>
         </div>
         <ul>
-          <li>온보딩 1단계에서 실제로 업로드할 SNS만 체크해 둡니다. 체크 해제한 채널은 다음 단계 입력칸과 일괄 로그인 창에서 자동으로 제외됩니다.</li>
-          <li><b>[안 켜진 SNS 한 번에 로그인창 띄우기]</b>(또는 개별 플랫폼 카드 클릭)로 열린 전용 브라우저 창에서 1회 로그인합니다.</li>
+          <li>프로그램을 실행한 뒤 우측 상단의 <b>[⚙️ 기본 세팅]</b> 버튼을 눌러 1단계로 들어갑니다.</li>
+          <li>기본 세팅 1단계에서 실제로 업로드할 SNS만 체크해 둡니다. 체크 해제한 채널은 다음 단계 입력칸과 일괄 로그인 창에서 자동으로 제외됩니다.</li>
+          <li><b>[로그인 안 된 SNS 로그인 (최초 1회)]</b>(또는 개별 플랫폼 카드 클릭)로 열린 전용 브라우저 창에서 1회 로그인합니다.</li>
           <li>로그인 완료 후 <b>메인화면이 완전히 뜬 것을 확인한 뒤</b> 브라우저 창 우측 상단 <b>[X]</b>로 닫으면 세션이 영구 저장됩니다.</li>
         </ul>
         <div class="callout">
@@ -455,31 +455,32 @@
         </div>
       </article>
 
-      <!-- 3) 유튜브 쇼츠 무료 API 6단계 인증 -->
+      <!-- 3) 유튜브 쇼츠 자동 업로드 인증 (API) -->
       <article class="guide-card" id="setup-yt">
         <div class="card-head">
           <div class="card-title-wrap">
             <span class="step-badge">3</span>
-            <h2>유튜브 쇼츠 무료 API 6단계 인증</h2>
+            <h2>유튜브 쇼츠 자동 업로드 인증 (API)</h2>
           </div>
           <div class="card-actions">
             <a class="ext-link-btn" href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console 바로가기 ↗</a>
           </div>
         </div>
+        <p style="margin-bottom:10px; color:var(--muted);">유튜브 쇼츠 자동 업로드를 위해 처음 1번만 연결해 두면 계속 사용할 수 있습니다.</p>
         <ol>
-          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700;">Google Cloud Console</a>에 로그인하고 약관에 동의합니다. (무료 체험·결제 카드 등록 불필요 · 새 프로젝트 별도 생성 없이 진행 가능)</li>
-          <li>상단 중앙 검색창에 <code>YouTube Data API v3</code>를 검색해 들어간 뒤 <b>[사용]</b>을 클릭합니다.</li>
-          <li>왼쪽 메뉴 <b>API 및 서비스 → OAuth 동의 화면(Google 인증 플랫폼)</b>으로 이동해 프로젝트 구성을 진행합니다. (앱 이름 입력·지원 이메일 선택 → 대상 <b>외부(External)</b> 선택 → 연락처 이메일 입력 → 정책 동의 후 <b>[만들기]</b>)</li>
-          <li>왼쪽 메뉴 <b>[대상]</b> → 테스트 사용자 <b>[+ Add users]</b>에 본인 Gmail 주소를 추가하고 저장합니다. (<b>[앱 게시] 버튼은 누르지 않습니다.</b>)</li>
-          <li>왼쪽 메뉴 <b>[클라이언트]</b> → <b>[+ 클라이언트 만들기]</b> → 애플리케이션 유형 <b>[데스크톱 앱]</b>을 선택합니다. <b>'AI 기반 에이전트에 이 클라이언트 사용'은 체크하지 않고</b> <b>[만들기]</b>를 누른 뒤 <b>[JSON 다운로드]</b>를 클릭합니다.</li>
-          <li>내려받은 파일 이름을 <code>client_secret.json</code>으로 변경해 프로그램 폴더 안의 <code>auth_data/</code> 폴더에 넣습니다. 이후 프로그램에서 <b>[상태 새로고침]</b>을 누르고 <b>[지금 구글 계정 인증하기]</b> 버튼을 클릭해 인증을 마칩니다.</li>
+          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700;">Google Cloud Console</a>에 로그인해 약관에 동의합니다. (결제 카드 등록·새 프로젝트 생성 불필요)</li>
+          <li>상단 검색창에 <code>YouTube Data API v3</code>를 검색해 들어간 뒤 <b>[사용]</b>을 누릅니다.</li>
+          <li>왼쪽 메뉴 <b>API 및 서비스 → OAuth 동의 화면(Google 인증 플랫폼)</b>에서 프로젝트 구성을 완료합니다. (앱 이름·지원 이메일 입력 → 대상 <b>외부(External)</b> → 연락처 이메일 입력 → 정책 동의 후 <b>[만들기]</b>)</li>
+          <li>왼쪽 메뉴 <b>[대상]</b> → 테스트 사용자 <b>[+ Add users]</b>에 본인 Gmail 주소를 추가하고 저장합니다. (<b>[앱 게시]는 누르지 않습니다.</b>)</li>
+          <li>왼쪽 메뉴 <b>[클라이언트]</b> → <b>[+ 클라이언트 만들기]</b> → 애플리케이션 유형 <b>[데스크톱 앱]</b>을 선택합니다. <b>'AI 기반 에이전트에 이 클라이언트 사용'은 체크하지 않고</b> <b>[만들기]</b> 후 <b>[JSON 다운로드]</b>를 누릅니다.</li>
+          <li>내려받은 파일 이름을 <code>client_secret.json</code>으로 바꿔 프로그램 폴더 안의 <code>auth_data/</code> 폴더에 넣습니다. 이후 프로그램에서 <b>[🔄 상태 새로고침]</b>을 누르고 <b>[🔑 지금 구글 계정 인증하기]</b>로 인증을 마칩니다.</li>
         </ol>
         <div class="callout warn">
           <strong>초보자 막힘 방지 핵심 3가지</strong>
           <ul style="margin-top:6px;">
-            <li>OAuth 동의 화면에서 <b>[앱 게시]를 누르지 말고</b>, <b>[테스트 사용자]</b>에 본인 Gmail 주소를 추가하세요.</li>
+            <li>OAuth 동의 화면에서 <b>[앱 게시]</b>를 누르지 말고, <b>[테스트 사용자]</b>에 본인 Gmail 주소를 추가하세요.</li>
             <li>첫 구글 인증 시 <b>「Google에서 확인하지 않은 앱」</b> 경고가 뜨면 <b>[고급] → [안전하지 않은 페이지로 이동]</b>을 클릭하면 정상 진행됩니다.</li>
-            <li>하루 최대 6건까지 무료로 업로드할 수 있으며, 한도를 초과해도 요금이 청구되지 않습니다.</li>
+            <li>한 번 설정해 두면 계속 사용 가능하며, 구글 테스트 모드 정책상 토큰이 만료되면 프로그램에서 <b>[🔑 지금 구글 계정 인증하기]</b>만 다시 한 번 눌러 갱신하면 됩니다. (하루 최대 6건까지 무료 업로드 지원)</li>
           </ul>
         </div>
       </article>
@@ -495,7 +496,7 @@
             <a class="ext-link-btn" href="https://link.inpock.co.kr/" target="_blank" rel="noopener noreferrer">인포크링크 바로가기 ↗</a>
           </div>
         </div>
-        <p>온보딩 2단계에서 매장명(네이버 스마트플레이스 검색명과 동일), 지역 기반 해시태그(<code>강남역/신논현/역삼</code>처럼 <code>/</code>로 구분해 지역명만 입력), 디자이너 이름·직책, 주력 시술, 주소·위치·주차 정보를 입력합니다.</p>
+        <p>기본 세팅 2단계에서 매장명(네이버 스마트플레이스 검색명과 동일), 지역 기반 해시태그(<code>강남역/신논현/역삼</code>처럼 <code>/</code>로 구분해 지역명만 입력), 디자이너 이름·직책, 주력 시술 또는 한 줄 소개, 주소·위치·주차 정보를 입력합니다.</p>
         <div class="sub-grid">
           <div class="sub-box">
             <strong>인포크링크 3분 만들기 핵심</strong>
@@ -523,14 +524,14 @@
             <h2>SNS 채널별 사전 준비</h2>
           </div>
         </div>
-        <p style="margin-bottom:12px; color:var(--muted);">1단계에서 선택한 채널만 아래 링크로 이동해 최초 1회 확인해 두시면 됩니다.</p>
+        <p style="margin-bottom:12px; color:var(--muted);">1단계에서 선택한 채널만 최초 1회 확인하세요. 이미 준비된 채널은 패스하고 넘어가셔도 됩니다.</p>
         <div class="channel-list">
           <div class="channel-row">
             <div class="channel-top">
               <span class="channel-name">🟢 네이버 블로그</span>
               <a class="ext-link-btn" href="https://blog.naver.com/" target="_blank" rel="noopener noreferrer">네이버 블로그 바로가기 ↗</a>
             </div>
-            <p class="channel-desc">블로그 관리에서 업로드할 게시판(예: Men, Women)을 만들고, 온보딩 2단계에서 제공하는 초안으로 '오시는 길' 고정글(스마트플레이스 지도 첨부)을 1회 작성해 둡니다.</p>
+            <p class="channel-desc">블로그 관리에서 업로드할 게시판(예: Men, Women)을 만들고, 기본 세팅 2단계에서 제공하는 초안으로 '오시는 길' 고정글(스마트플레이스 지도 첨부)을 1회 작성해 둡니다.</p>
           </div>
 
           <div class="channel-row">
@@ -573,7 +574,7 @@
               <span class="channel-name">🔴 핀터레스트</span>
               <a class="ext-link-btn" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">핀터레스트 바로가기 ↗</a>
             </div>
-            <p class="channel-desc">스타일 영상을 모아둘 보드를 1개 이상 생성하고, 내 프로필 주소(<code>pinterest.com/아이디</code>)의 뒷부분 아이디와 보드명을 온보딩 2단계에 입력해 둡니다.</p>
+            <p class="channel-desc">스타일 영상을 모아둘 보드를 1개 이상 생성하고, 내 프로필 주소(<code>pinterest.com/아이디</code>)의 뒷부분 아이디와 보드명을 기본 세팅 2단계에 입력해 둡니다.</p>
           </div>
         </div>
       </article>
@@ -590,7 +591,7 @@
             <a class="ext-link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 바로가기 ↗</a>
           </div>
         </div>
-        <p>온보딩 3단계(<b>3. AI 프롬프트</b>)에서 내 매장 정보가 자동 반영된 마스터 프롬프트를 준비할 수 있습니다.</p>
+        <p>기본 세팅 3단계(<b>3. AI 프롬프트</b>)에서 내 매장 정보가 자동 반영된 마스터 프롬프트를 준비할 수 있습니다.</p>
         <ul>
           <li><b>기본 표준으로 바로 쓰기:</b> 별도 설정 없이 바로 복사해 Gemini(Gem)나 ChatGPT(프로젝트/GPTs)에 저장해 두거나, 대시보드 2번 칸에서 원클릭으로 자동 조합해 사용할 수 있습니다.</li>
           <li><b>내 글·기존 프롬프트로 내 스타일 입히기:</b> 평소 쓰던 인스타 글(1~3개)이나 기존 프롬프트의 말투·이모지·줄바꿈 결만 추출해 붙여넣으면, 업로더 필수 규격은 유지하면서 본인만의 말투가 반영된 프롬프트가 자동 생성됩니다.</li>
@@ -629,7 +630,7 @@
         <ul>
           <li><b>영상 구성 선택:</b> 영상 내용에 맞춰 <code>애프터만</code> 또는 <code>비포+애프터</code>를 선택합니다.</li>
           <li><b>3줄 팩트 메모:</b> 고객 고민·모발 상태 / 진행한 시술·포인트 / 손질 팁·고객 반응을 짧게 적습니다. 메모를 비워두고 눌러도 AI가 먼저 3가지 역질문을 진행해 원고를 완성해 줍니다.</li>
-          <li><b>원클릭 AI 열기:</b> <b>[제미나이로 뽑기]</b> 또는 <b>[챗GPT로 뽑기]</b> 버튼을 누르면 마스터 프롬프트와 메모가 클립보드에 자동 복사되며 AI 새 탭이 열립니다.</li>
+          <li><b>원클릭 AI 열기:</b> <b>[✨ 제미나이로 복사·이동 (열리면 붙여넣기)]</b> 또는 <b>[💬 챗GPT로 복사·이동 (열리면 붙여넣기)]</b> 버튼을 누르면 마스터 프롬프트와 메모가 클립보드에 자동 복사되며 AI 새 탭이 열립니다.</li>
           <li>열린 AI 창에 시술 영상을 첨부하고 붙여넣기(<code>Ctrl+V</code> / <code>Cmd+V</code>) 후 전송하면 8개 플랫폼 규격에 맞는 원고가 코드박스로 생성됩니다.</li>
         </ul>
       </article>
